@@ -1,0 +1,12 @@
+numpy
+scipy
+gymnasium
+stable-baselines3
+torch
+pennylane
+matplotlib
+pandas
+tensorboard
+streamlit
+fastapi
+uvicorn

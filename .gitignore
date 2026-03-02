@@ -1,0 +1,17 @@
+__pycache__/
+*.py[cod]
+*.pyo
+
+.venv/
+venv/
+env.bak/
+
+logs/
+models/
+elixir_model.zip
+
+visualization/react-dashboard/node_modules/
+visualization/react-dashboard/dist/
+
+.DS_Store
+Thumbs.db
