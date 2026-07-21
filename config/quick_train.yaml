@@ -1,0 +1,23 @@
+# Quick validation — completes in ~5 minutes on CPU
+seed: 42
+algorithm: adaptive_safe_ppo
+use_transformer: true
+total_timesteps: 8000
+benchmark_episodes: 10
+
+hyperparameters:
+  learning_rate: 0.0003
+  gamma: 0.99
+  batch_size: 128
+  n_steps: 256
+  transformer_seq_len: 4
+  transformer_features_dim: 64
+  transformer_layers: 1
+  transformer_nhead: 4
+
+logging:
+  log_dir: logs/
+  model_dir: models/
+  checkpoint_freq: 4000
+  use_tensorboard: true
+  use_wandb: false

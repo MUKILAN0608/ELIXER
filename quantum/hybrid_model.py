@@ -6,65 +6,11 @@
 
 import torch
 import torch.nn as nn
-import pennylane as qml
 
+from quantum.layer import QuantumLayer, DEFAULT_N_LAYERS, DEFAULT_N_QUBITS
 
-# ------------------------------------------------------------
-# QUANTUM CONFIG
-# ------------------------------------------------------------
-n_qubits = 4
-n_layers = 3
-
-dev = qml.device("default.qubit", wires=n_qubits)
-
-
-# ------------------------------------------------------------
-# QUANTUM CIRCUIT
-# ------------------------------------------------------------
-@qml.qnode(dev, interface="torch", diff_method="backprop")
-def quantum_circuit(inputs, weights):
-
-    # Data encoding
-    for i in range(n_qubits):
-        qml.RY(inputs[i], wires=i)
-        qml.RZ(inputs[i], wires=i)
-
-    # Variational layers
-    for l in range(n_layers):
-
-        for i in range(n_qubits):
-            qml.RX(weights[l, i, 0], wires=i)
-            qml.RY(weights[l, i, 1], wires=i)
-            qml.RZ(weights[l, i, 2], wires=i)
-
-        # Entanglement pattern
-        for i in range(n_qubits):
-            qml.CNOT(wires=[i, (i + 1) % n_qubits])
-
-    return [qml.expval(qml.PauliZ(i)) for i in range(n_qubits)]
-
-
-# ------------------------------------------------------------
-# QUANTUM TORCH LAYER
-# ------------------------------------------------------------
-class QuantumLayer(nn.Module):
-
-    def __init__(self):
-        super().__init__()
-
-        weight_shapes = {"weights": (n_layers, n_qubits, 3)}
-
-        self.qlayer = qml.qnn.TorchLayer(
-            quantum_circuit,
-            weight_shapes
-        )
-
-    def forward(self, x):
-
-        # normalize inputs to valid rotation range
-        x = torch.tanh(x)
-
-        return self.qlayer(x)
+n_qubits = DEFAULT_N_QUBITS
+n_layers = DEFAULT_N_LAYERS
 
 
 # ============================================================

@@ -1,47 +1,57 @@
 import numpy as np
 
 from safety.constraints import safe_action
+from safety.hierarchical import HierarchicalSafetyController
 
 
 class RiskController:
-	def __init__(self) -> None:
-		self.previous_action = None
-		self.collapse_threshold_bp = 50.0
-		self.collapse_threshold_spo2 = 70.0
-		self.warning_bp = 70.0
-		self.warning_spo2 = 85.0
+    """
+    Backward-compatible risk controller.
+    Delegates to HierarchicalSafetyController when use_hierarchical=True.
+    """
 
-	def enforce_safety(self, action, state=None):
-		if isinstance(action, (np.ndarray, list, tuple)):
-			action = int(np.asarray(action).item())
+    def __init__(self, use_hierarchical: bool = True) -> None:
+        self.use_hierarchical = use_hierarchical
+        self._hierarchical = HierarchicalSafetyController()
+        self.previous_action = None
+        self.collapse_threshold_bp = 50.0
+        self.collapse_threshold_spo2 = 70.0
+        self.warning_bp = 70.0
+        self.warning_spo2 = 85.0
 
-		if state is None:
-			safe = int(np.clip(action, 0, 5))
-		else:
-			safe = safe_action(action, state, self.previous_action)
+    def reset(self) -> None:
+        self._hierarchical.reset()
+        self.previous_action = None
 
-		self.previous_action = safe
-		return safe
+    def enforce_safety(self, action, state=None):
+        if isinstance(action, (np.ndarray, list, tuple)):
+            action = int(np.asarray(action).item())
 
-	def evaluate_risk(self, state):
-		bp = float(state[0])
-		spo2 = float(state[2])
-		shock_index = float(state[10]) if len(state) > 10 else float(state[-1])
+        if self.use_hierarchical and state is not None:
+            safe, info = self._hierarchical.enforce_safety(action, state)
+            self.previous_action = safe
+            return safe
 
-		risk_penalty = 0.0
-		catastrophic = False
+        if state is None:
+            safe = int(np.clip(action, 0, 5))
+        else:
+            safe = safe_action(action, state, self.previous_action)
 
-		if bp < self.collapse_threshold_bp or spo2 < self.collapse_threshold_spo2:
-			risk_penalty -= 150.0
-			catastrophic = True
+        self.previous_action = safe
+        return safe
 
-		if bp < self.warning_bp:
-			risk_penalty -= 20.0
+    def enforce_safety_with_info(self, action, state=None):
+        """Extended API returning safety metadata."""
+        if isinstance(action, (np.ndarray, list, tuple)):
+            action = int(np.asarray(action).item())
+        if state is not None and self.use_hierarchical:
+            return self._hierarchical.enforce_safety(action, state)
+        safe = self.enforce_safety(action, state)
+        return safe, {"penalty": 0.0, "interventions": []}
 
-		if spo2 < self.warning_spo2:
-			risk_penalty -= 20.0
+    def evaluate_risk(self, state):
+        return self._hierarchical.evaluate_risk(state)
 
-		if shock_index > 1.2:
-			risk_penalty -= 30.0 * (shock_index ** 2)
-
-		return risk_penalty, catastrophic
+    @property
+    def intervention_log(self):
+        return self._hierarchical.intervention_log

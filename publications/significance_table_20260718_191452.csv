@@ -1,0 +1,13 @@
+Policy,Metric,Baseline Mean,Policy Mean,p-value,Significant (p<0.05),Significant (p<0.01)
+Heuristic,mortality_rate,0.7700,0.6100,2.14e-02,Yes,No
+Heuristic,survival_time,78.5500,85.3800,2.06e-01,No,No
+Heuristic,constraint_violations,36.8900,25.9100,4.03e-06,Yes,Yes
+Heuristic,organ_damage,0.3086,0.3589,5.55e-02,No,No
+Expert (Rule-Based),mortality_rate,0.7700,0.7300,6.24e-01,No,No
+Expert (Rule-Based),survival_time,78.5500,75.5100,5.61e-01,No,No
+Expert (Rule-Based),constraint_violations,36.8900,23.2600,1.01e-08,Yes,Yes
+Expert (Rule-Based),organ_damage,0.3086,0.3658,2.99e-02,Yes,No
+Adaptive Safe PPO (Ours),mortality_rate,0.7700,0.0100,7.07e-33,Yes,Yes
+Adaptive Safe PPO (Ours),survival_time,78.5500,118.8100,1.64e-16,Yes,Yes
+Adaptive Safe PPO (Ours),constraint_violations,36.8900,1.9200,1.44e-33,Yes,Yes
+Adaptive Safe PPO (Ours),organ_damage,0.3086,0.2117,7.28e-04,Yes,Yes

@@ -1,0 +1,5 @@
+Policy,Mortality (%),Mortality 95% CI,Survival Time,Survival 95% CI,Constraint Violations,Organ Damage,Safety Interventions,Episodes
+Random,84.0,"[75.6, 89.9]",79.1,"[71.9, 86.0]",38.0,0.293,56.2,100
+Heuristic,64.0,"[54.2, 72.7]",84.3,"[77.4, 90.8]",25.7,0.355,39.8,100
+Expert (Rule-Based),66.0,"[56.3, 74.5]",84.6,"[78.0, 91.4]",26.2,0.335,40.0,100
+Adaptive Safe PPO (Ours),12.0,"[7.0, 19.8]",116.8,"[114.7, 118.5]",3.5,0.129,7.2,100

@@ -27,6 +27,7 @@ import {
   fetchState,
   resetSession,
   startSession,
+  startAdaptiveSession,
   stepSession,
   stopSession,
 } from './api'
@@ -81,6 +82,9 @@ export default function App() {
   const [autoRun, setAutoRun] = useState(false)
   const [maxEpisodes, setMaxEpisodes] = useState(20)
   const [stepsPerTick, setStepsPerTick] = useState(5)
+  const [useAdaptive, setUseAdaptive] = useState(false)
+  const [useQuantum, setUseQuantum] = useState(false)
+  const [useNeuroSymbolic, setUseNeuroSymbolic] = useState(false)
   const [error, setError] = useState('')
   const [streamStatus, setStreamStatus] = useState('connecting')
 
@@ -110,7 +114,8 @@ export default function App() {
   }, [])
 
   useEffect(() => {
-    const ws = new WebSocket('ws://127.0.0.1:8000/ws/session')
+    const protocol = window.location.protocol === 'https:' ? 'wss:' : 'ws:'
+    const ws = new WebSocket(`${protocol}//${window.location.host}/ws/session`)
 
     ws.onopen = () => {
       setStreamStatus('connected')
@@ -155,7 +160,9 @@ export default function App() {
     setLoading(true)
     setError('')
     try {
-      const data = await startSession(maxEpisodes, true)
+      const data = useAdaptive
+        ? await startAdaptiveSession(maxEpisodes, useQuantum, useNeuroSymbolic)
+        : await startSession(maxEpisodes, true)
       setState(data)
     } catch (err) {
       setError(err?.response?.data?.detail || err.message)
@@ -237,7 +244,46 @@ export default function App() {
           />
         </label>
 
-        <button onClick={onStart} disabled={loading}>Start (Reuse Only)</button>
+        <label>
+          Adaptive Safe PPO
+          <input
+            type="checkbox"
+            checked={useAdaptive}
+            onChange={(e) => setUseAdaptive(e.target.checked)}
+          />
+        </label>
+
+        <label>
+          Quantum Hybrid
+          <input
+            type="checkbox"
+            checked={useQuantum}
+            disabled={!useAdaptive}
+            onChange={(e) => setUseQuantum(e.target.checked)}
+          />
+        </label>
+
+        <label>
+          Neuro-Symbolic AI
+          <input
+            type="checkbox"
+            checked={useNeuroSymbolic}
+            disabled={!useAdaptive}
+            onChange={(e) => setUseNeuroSymbolic(e.target.checked)}
+          />
+        </label>
+
+        <button onClick={onStart} disabled={loading}>
+          {useAdaptive
+            ? useQuantum && useNeuroSymbolic
+              ? 'Start Full Hybrid PPO'
+              : useQuantum
+                ? 'Start Quantum Hybrid PPO'
+                : useNeuroSymbolic
+                  ? 'Start Neuro-Symbolic PPO'
+                  : 'Start Adaptive PPO'
+            : 'Start (Reuse Only)'}
+        </button>
         <button onClick={onStep} disabled={loading || !state?.trainingActive}>Step</button>
         <button onClick={() => setAutoRun((v) => !v)} disabled={!state?.trainingActive}>
           {autoRun ? 'Pause Auto' : 'Auto Run'}
@@ -381,6 +427,63 @@ export default function App() {
               <Tooltip />
             </RadialBarChart>
           </ResponsiveContainer>
+        </article>
+
+        <article className="chart-card explanation-panel">
+          <h3>Decision Explainability</h3>
+          <p className="chart-subtitle">
+            Last action: {state?.lastActionName || 'N/A'}
+            {state?.policyConfidence != null && (
+              <> · Confidence: {(state.policyConfidence * 100).toFixed(1)}%</>
+            )}
+            {state?.policyEntropy != null && (
+              <> · Entropy: {state.policyEntropy.toFixed(3)}</>
+            )}
+          </p>
+          <div className="explanation-content">
+            {(state?.explanation?.reasoning || []).map((line, i) => (
+              <p key={i} className="reason-line">{line}</p>
+            ))}
+            {!state?.explanation?.reasoning?.length && (
+              <p className="reason-line muted">Start a session and step to see explanations.</p>
+            )}
+          </div>
+          {state?.explanation?.primary_drivers?.length > 0 && (
+            <div className="drivers-grid">
+              <p><strong>Top physiological drivers</strong></p>
+              {state.explanation.primary_drivers.slice(0, 5).map((d) => (
+                <div key={d.feature} className="driver-row">
+                  <span>{d.feature}</span>
+                  <span>{d.value.toFixed(2)}</span>
+                  <span className="importance">{(d.importance * 100).toFixed(1)}%</span>
+                </div>
+              ))}
+            </div>
+          )}
+          {state?.safetyInfo?.interventions?.length > 0 && (
+            <div className="safety-interventions">
+              <p><strong>Safety interventions</strong></p>
+              {state.safetyInfo.interventions.map((iv, i) => (
+                <p key={i} className="safety-line">
+                  [{iv.level}] {iv.reason}
+                </p>
+              ))}
+            </div>
+          )}
+          {state?.policyProbs?.length > 0 && (
+            <div className="policy-probs">
+              <p><strong>Action probabilities</strong></p>
+              {state.policyProbs.map((p, i) => (
+                <div key={i} className="prob-bar-row">
+                  <span>A{i}</span>
+                  <div className="prob-bar">
+                    <div className="prob-fill" style={{ width: `${p * 100}%` }} />
+                  </div>
+                  <span>{(p * 100).toFixed(1)}%</span>
+                </div>
+              ))}
+            </div>
+          )}
         </article>
 
         <article className="chart-card">

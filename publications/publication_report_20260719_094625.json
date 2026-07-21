@@ -1,0 +1,332 @@
+{
+  "title": "ELIXIR Publication Benchmark Report",
+  "timestamp": "2026-07-19T09:46:27.846303",
+  "run_id": "20260719_094625",
+  "config": {
+    "seed": 42,
+    "max_steps": 120,
+    "num_envs": 1,
+    "algorithm": "adaptive_safe_ppo",
+    "learning_mode": "pure_rl",
+    "scenario": null,
+    "severity": null,
+    "phenotype_preset": "random",
+    "safety_enabled": true,
+    "use_hierarchical_safety": true,
+    "use_transformer": true,
+    "use_quantum": false,
+    "use_bayesian": false,
+    "use_distributional": false,
+    "use_world_model": false,
+    "use_curriculum": false,
+    "use_counterfactual": false,
+    "total_timesteps": 300000,
+    "eval_episodes": 20,
+    "benchmark_episodes": 100,
+    "hyperparameters": {
+      "learning_rate": 0.0003,
+      "gamma": 0.99,
+      "batch_size": 128,
+      "n_steps": 512,
+      "safety_lagrange_init": 0.1,
+      "risk_penalty_weight": 1.0,
+      "transformer_seq_len": 4,
+      "transformer_features_dim": 64,
+      "transformer_layers": 1,
+      "transformer_nhead": 4
+    },
+    "ablation": {},
+    "logging": {
+      "log_dir": "logs/",
+      "model_dir": "models/mortality_focus/",
+      "checkpoint_dir": "models/mortality_focus/checkpoints/",
+      "benchmark_checkpoint": "models/mortality_focus/checkpoints/adaptive_safe_ppo_250000_steps.zip",
+      "use_tensorboard": false,
+      "use_wandb": false
+    }
+  },
+  "checkpoint": "C:\\ELIXER\\ELIXER\\models\\mortality_focus\\checkpoints\\adaptive_safe_ppo_250000_steps.zip",
+  "n_episodes": 100,
+  "benchmark": {
+    "random": {
+      "mortality_rate": 0.79,
+      "survival_rate": 0.20999999999999996,
+      "survival_time": 77.21,
+      "mean_bp": 154.68474703645452,
+      "map_recovery": 1.893694940729091,
+      "shock_recovery": 1.196067425165556,
+      "lactate_normalization": 0.8686394652128219,
+      "blood_usage": 85.18,
+      "fluid_usage": 32246.0,
+      "constraint_violations": 36.99,
+      "total_reward": -755.8393734645844,
+      "organ_damage": 0.2988267248327516,
+      "episode_length": 77.21,
+      "safety_interventions": 55.16
+    },
+    "rule_based": {
+      "mortality_rate": 0.71,
+      "survival_rate": 0.29000000000000004,
+      "survival_time": 82.39,
+      "mean_bp": 144.09297980029498,
+      "map_recovery": 1.6818595960058997,
+      "shock_recovery": 1.0065690330768455,
+      "lactate_normalization": 0.8673305630683897,
+      "blood_usage": 73.17,
+      "fluid_usage": 21452.0,
+      "constraint_violations": 25.28,
+      "total_reward": -1033.320695092678,
+      "organ_damage": 0.35241777431379107,
+      "episode_length": 82.39,
+      "safety_interventions": 39.16
+    },
+    "expert": {
+      "mortality_rate": 0.69,
+      "survival_rate": 0.31000000000000005,
+      "survival_time": 83.2,
+      "mean_bp": 146.1298121492493,
+      "map_recovery": 1.7225962429849866,
+      "shock_recovery": 1.0275416201015704,
+      "lactate_normalization": 0.8872341592311858,
+      "blood_usage": 74.06,
+      "fluid_usage": 21850.0,
+      "constraint_violations": 26.14,
+      "total_reward": -1036.2453660058975,
+      "organ_damage": 0.3339197893338108,
+      "episode_length": 83.2,
+      "safety_interventions": 40.06
+    },
+    "adaptive_safe_ppo": {
+      "mortality_rate": 0.3,
+      "survival_rate": 0.7,
+      "survival_time": 109.77,
+      "mean_bp": 164.65103272291344,
+      "map_recovery": 2.0930206544582686,
+      "shock_recovery": 1.2579413466853948,
+      "lactate_normalization": 0.8914635587930679,
+      "blood_usage": 172.22,
+      "fluid_usage": 55662.0,
+      "constraint_violations": 6.38,
+      "total_reward": -2227.5981727027893,
+      "organ_damage": 0.2997509188824327,
+      "episode_length": 109.77,
+      "safety_interventions": 13.55
+    }
+  },
+  "confidence_intervals": {
+    "random": {
+      "mortality_rate": {
+        "low": 0.7001985069803768,
+        "high": 0.8583445046835422,
+        "mean": 0.79
+      },
+      "survival_time": {
+        "low": 69.98949999999999,
+        "high": 84.58,
+        "mean": 77.21
+      },
+      "constraint_violations": {
+        "low": 33.35975,
+        "high": 40.840250000000005,
+        "mean": 36.99
+      },
+      "organ_damage": {
+        "low": 0.2639901318113081,
+        "high": 0.3367374316354038,
+        "mean": 0.2988267248327516
+      },
+      "safety_interventions": {
+        "low": 49.78925,
+        "high": 60.9,
+        "mean": 55.16
+      }
+    },
+    "rule_based": {
+      "mortality_rate": {
+        "low": 0.6146092505999207,
+        "high": 0.7898529302601586,
+        "mean": 0.71
+      },
+      "survival_time": {
+        "low": 75.58925,
+        "high": 88.9905,
+        "mean": 82.39
+      },
+      "constraint_violations": {
+        "low": 22.85,
+        "high": 27.680249999999997,
+        "mean": 25.28
+      },
+      "organ_damage": {
+        "low": 0.3233416805330672,
+        "high": 0.3806350590971874,
+        "mean": 0.35241777431379107
+      },
+      "safety_interventions": {
+        "low": 36.54,
+        "high": 41.720499999999994,
+        "mean": 39.16
+      }
+    },
+    "expert": {
+      "mortality_rate": {
+        "low": 0.5937376052204429,
+        "high": 0.7722043679386762,
+        "mean": 0.69
+      },
+      "survival_time": {
+        "low": 76.73774999999999,
+        "high": 89.5005,
+        "mean": 83.2
+      },
+      "constraint_violations": {
+        "low": 23.85975,
+        "high": 28.27,
+        "mean": 26.14
+      },
+      "organ_damage": {
+        "low": 0.30922964253685103,
+        "high": 0.36070772259111084,
+        "mean": 0.3339197893338108
+      },
+      "safety_interventions": {
+        "low": 37.629000000000005,
+        "high": 42.35075,
+        "mean": 40.06
+      }
+    },
+    "adaptive_safe_ppo": {
+      "mortality_rate": {
+        "low": 0.21894753866228117,
+        "high": 0.39585038432811953,
+        "mean": 0.3
+      },
+      "survival_time": {
+        "low": 105.21925,
+        "high": 113.58024999999999,
+        "mean": 109.77
+      },
+      "constraint_violations": {
+        "low": 5.07975,
+        "high": 7.71,
+        "mean": 6.38
+      },
+      "organ_damage": {
+        "low": 0.25317422753775903,
+        "high": 0.34787056883965817,
+        "mean": 0.2997509188824327
+      },
+      "safety_interventions": {
+        "low": 10.75,
+        "high": 16.680249999999997,
+        "mean": 13.55
+      }
+    }
+  },
+  "statistical_comparison_vs_random": {
+    "rule_based": {
+      "mortality_rate": {
+        "baseline_mean": 0.79,
+        "policy_mean": 0.71,
+        "t_statistic": NaN,
+        "p_value": 0.25287586707707727,
+        "significant_005": false,
+        "significant_001": false
+      },
+      "survival_time": {
+        "baseline_mean": 77.21,
+        "policy_mean": 82.39,
+        "t_statistic": 1.0068541431536366,
+        "p_value": 0.3152439314680561,
+        "significant_005": false,
+        "significant_001": false
+      },
+      "constraint_violations": {
+        "baseline_mean": 36.99,
+        "policy_mean": 25.28,
+        "t_statistic": -5.1407123395202925,
+        "p_value": 7.420444762236143e-07,
+        "significant_005": true,
+        "significant_001": true
+      },
+      "organ_damage": {
+        "baseline_mean": 0.2988267248327516,
+        "policy_mean": 0.35241777431379107,
+        "t_statistic": 2.247598384989143,
+        "p_value": 0.025778486246125686,
+        "significant_005": true,
+        "significant_001": false
+      }
+    },
+    "expert": {
+      "mortality_rate": {
+        "baseline_mean": 0.79,
+        "policy_mean": 0.69,
+        "t_statistic": NaN,
+        "p_value": 0.1464214694080645,
+        "significant_005": false,
+        "significant_001": false
+      },
+      "survival_time": {
+        "baseline_mean": 77.21,
+        "policy_mean": 83.2,
+        "t_statistic": 1.1932112370311443,
+        "p_value": 0.23424485698259803,
+        "significant_005": false,
+        "significant_001": false
+      },
+      "constraint_violations": {
+        "baseline_mean": 36.99,
+        "policy_mean": 26.14,
+        "t_statistic": -4.894018558458561,
+        "p_value": 2.3742522021541574e-06,
+        "significant_005": true,
+        "significant_001": true
+      },
+      "organ_damage": {
+        "baseline_mean": 0.2988267248327516,
+        "policy_mean": 0.3339197893338108,
+        "t_statistic": 1.5258088092014883,
+        "p_value": 0.1288506362306619,
+        "significant_005": false,
+        "significant_001": false
+      }
+    },
+    "adaptive_safe_ppo": {
+      "mortality_rate": {
+        "baseline_mean": 0.79,
+        "policy_mean": 0.3,
+        "t_statistic": NaN,
+        "p_value": 3.3341691787264935e-12,
+        "significant_005": true,
+        "significant_001": true
+      },
+      "survival_time": {
+        "baseline_mean": 77.21,
+        "policy_mean": 109.77,
+        "t_statistic": 7.4577271888407255,
+        "p_value": 5.670743233692564e-12,
+        "significant_005": true,
+        "significant_001": true
+      },
+      "constraint_violations": {
+        "baseline_mean": 36.99,
+        "policy_mean": 6.38,
+        "t_statistic": -15.111515717033473,
+        "p_value": 5.869609882279629e-30,
+        "significant_005": true,
+        "significant_001": true
+      },
+      "organ_damage": {
+        "baseline_mean": 0.2988267248327516,
+        "policy_mean": 0.2997509188824327,
+        "t_statistic": 0.030032694195674604,
+        "p_value": 0.9760730408423125,
+        "significant_005": false,
+        "significant_001": false
+      }
+    }
+  },
+  "summary": "Adaptive Safe PPO: 30.0% mortality, 109.8 mean survival steps, 6.4 constraint violations (100 episodes). Mortality significantly lower than random (p=3.33e-12). Survival time significantly higher than random (p=5.67e-12).",
+  "methods_note": "Evaluation on coupled digital-twin trauma simulator with hierarchical 5-level safety controller. Adaptive Safe PPO trained for 200k timesteps with Belief Transformer encoding. Baselines: random, heuristic, and rule-based expert clinician policy. Mortality CI: Wilson score interval; continuous metrics: bootstrap 95% CI (2000 resamples). Mortality significance: Fisher exact test; continuous metrics: Welch t-test."
+}

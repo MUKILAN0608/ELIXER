@@ -1,0 +1,70 @@
+# ELIXIR Clinical Knowledge Base — neuro-symbolic rule definitions
+# State indices: BP=0 HR=1 SpO2=2 Lactate=3 BloodLoss=4 GCS=5 Urine=6
+#                OrganStress=7 Reserve=8 Microcirc=9 Shock=10 Mortality=11
+
+rules:
+  - id: emergency_hypotension
+    description: "Systolic BP critically low — immediate resuscitation"
+    condition: "bp < 55"
+    severity: critical
+    recommended_action: 5
+
+  - id: severe_hypoxia
+    description: "SpO2 below survivable threshold"
+    condition: "spo2 < 68"
+    severity: critical
+    recommended_action: 5
+
+  - id: imminent_death
+    description: "Mortality risk exceeds emergency threshold"
+    condition: "mortality > 0.8"
+    severity: critical
+    recommended_action: 5
+
+  - id: hemorrhage_hypoxia
+    description: "Major hemorrhage with hypoxia"
+    condition: "blood_loss > 8 and spo2 < 80"
+    severity: high
+    recommended_action: 4
+
+  - id: hypotension_lactate
+    description: "Hypotension with metabolic acidosis"
+    condition: "bp < 70 and lactate > 6"
+    severity: high
+    recommended_action: 3
+
+  - id: moderate_shock
+    description: "Moderate shock index elevation"
+    condition: "bp < 85 or shock > 1.2"
+    severity: moderate
+    recommended_action: 2
+
+  - id: mild_instability
+    description: "Early decompensation — fluid resuscitation"
+    condition: "bp < 95 or lactate > 4"
+    severity: low
+    recommended_action: 1
+
+  - id: stable
+    description: "Hemodynamically stable — watchful waiting"
+    condition: "bp >= 100 and lactate <= 2.5 and spo2 >= 92"
+    severity: none
+    recommended_action: 0
+
+contraindications:
+  - id: fluid_restriction
+    description: "Avoid aggressive fluids if BP adequate"
+    condition: "bp > 130 and lactate < 2"
+    blocked_actions: [1, 2]
+
+  - id: pressor_caution
+    description: "Caution with vasopressors if HR elevated"
+    condition: "hr > 140 and bp > 100"
+    blocked_actions: [2, 3, 4]
+
+severity_weights:
+  critical: 1.0
+  high: 0.75
+  moderate: 0.5
+  low: 0.25
+  none: 0.0

@@ -1,0 +1,31 @@
+# Publication-grade benchmark — 200k checkpoint, 100 episodes, clinical metrics
+seed: 42
+max_steps: 120
+algorithm: adaptive_safe_ppo
+learning_mode: pure_rl
+safety_enabled: true
+use_hierarchical_safety: true
+use_transformer: true
+total_timesteps: 300000
+eval_episodes: 20
+benchmark_episodes: 100
+
+hyperparameters:
+  learning_rate: 0.0003
+  gamma: 0.99
+  batch_size: 128
+  n_steps: 512
+  safety_lagrange_init: 0.1
+  risk_penalty_weight: 1.0
+  transformer_seq_len: 4
+  transformer_features_dim: 64
+  transformer_layers: 1
+  transformer_nhead: 4
+
+logging:
+  log_dir: logs/
+  model_dir: models/mortality_focus/
+  checkpoint_dir: models/mortality_focus/checkpoints/
+  benchmark_checkpoint: models/mortality_focus/checkpoints/adaptive_safe_ppo_250000_steps.zip
+  use_tensorboard: false
+  use_wandb: false

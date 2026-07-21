@@ -1,0 +1,21 @@
+# Weights & Biases configuration for ELIXIR
+# Copy to wandb.local.yaml and set your credentials, or use environment variables.
+
+project: elixir
+entity: null  # your W&B team/username, or null for default
+
+# Environment variables (preferred for secrets):
+#   WANDB_API_KEY=your_api_key
+#   WANDB_PROJECT=elixir
+#   WANDB_ENTITY=your-team
+#   ELIXIR_USE_WANDB=true
+
+settings:
+  use_wandb: false
+  log_interval: 100
+  log_checkpoints: true
+
+tags:
+  - trauma-rl
+  - digital-twin
+  - safe-rl

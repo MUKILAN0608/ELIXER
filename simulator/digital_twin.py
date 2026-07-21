@@ -1,26 +1,43 @@
 import numpy as np
+from typing import Dict, Optional
 
 from simulator.physiology import (
     initialize_patient,
     initialize_buffers,
     update_patient,
+    set_physiology_engine,
 )
+from simulator.engine import PhysiologyEngine
 from simulator.variability import patient_parameters
 
 
 class TraumaDigitalTwin:
     """
     ELIXIR Digital Trauma Patient
-    Research-grade RL simulation wrapper
+    Research-grade RL simulation wrapper with scenario support
     """
 
-    def __init__(self):
-        self.params = patient_parameters()
+    def __init__(
+        self,
+        seed: Optional[int] = None,
+        scenario: Optional[str] = None,
+        severity: Optional[str] = None,
+        phenotype_preset: str = "random",
+    ):
+        self.rng = np.random.default_rng(seed)
+        self.engine = PhysiologyEngine(rng=self.rng, scenario=scenario)
+        set_physiology_engine(self.engine)
+
+        self.params = patient_parameters(
+            seed=seed, severity=severity, preset=phenotype_preset,
+        )
+        self.scenario = scenario
         self.buffers = initialize_buffers()
         self.reset()
 
     def reset(self):
-        self.state = initialize_patient()
+        self.state = initialize_patient(self.params)
+        self.buffers = initialize_buffers()
         self.time_step = 0
         return self.get_state()
 
@@ -78,3 +95,10 @@ class TraumaDigitalTwin:
             shock_index,
             s["mortality_risk"],
         ], dtype=np.float32)
+
+    def get_extended_state(self) -> Dict:
+        """Return full internal state for dashboard/research."""
+        return dict(self.state)
+
+    def get_phenotype(self) -> Dict:
+        return dict(self.params)

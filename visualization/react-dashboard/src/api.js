@@ -1,9 +1,8 @@
 import axios from 'axios'
 
 const api = axios.create({
-  baseURL: 'http://127.0.0.1:8000',
+  baseURL: import.meta.env.VITE_API_URL || '',
 })
-
 export async function fetchHealth() {
   const { data } = await api.get('/health')
   return data
@@ -34,5 +33,31 @@ export async function stopSession() {
 
 export async function resetSession() {
   const { data } = await api.post('/api/session/reset')
+  return data
+}
+
+export async function fetchExplainLatest() {
+  const { data } = await api.get('/api/explain/latest')
+  return data
+}
+
+export async function fetchExplain(action) {
+  const { data } = await api.post('/api/explain', { action })
+  return data
+}
+
+export async function fetchBenchmarkSummary() {
+  const { data } = await api.get('/api/benchmark/summary')
+  return data
+}
+
+export async function startAdaptiveSession(maxEpisodes, useQuantumHybrid = false, useNeuroSymbolic = false) {
+  const { data } = await api.post('/api/session/start', {
+    maxEpisodes,
+    reuseOnly: false,
+    useAdaptiveSafePPO: true,
+    useQuantumHybrid,
+    useNeuroSymbolic,
+  })
   return data
 }

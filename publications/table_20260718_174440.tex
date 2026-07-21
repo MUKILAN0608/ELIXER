@@ -1,0 +1,17 @@
+\begin{table}[htbp]
+\centering
+\caption{Benchmark comparison across policies}
+\label{tab:benchmark}
+\begin{tabular}{lrrrrrrrrrrrrrr}
+\toprule
+Policy & mortality\_rate & survival\_rate & survival\_time & mean\_bp & map\_recovery & shock\_recovery & lactate\_normalization & blood\_usage & fluid\_usage & constraint\_violations & total\_reward & organ\_damage & episode\_length & safety\_interventions \\
+\midrule
+random & 0.890 & 0.110 & 71.820 & 152.561 & 1.851 & 1.180 & 0.858 & 78.890 & 30090.000 & 34.650 & -721.322 & 0.316 & 71.820 & 51.570 \\
+rule\_based & 0.700 & 0.300 & 83.650 & 145.628 & 1.713 & 1.023 & 0.884 & 75.290 & 22034.000 & 26.270 & -1063.656 & 0.338 & 83.650 & 40.430 \\
+expert & 0.660 & 0.340 & 81.860 & 144.829 & 1.697 & 1.013 & 0.872 & 73.650 & 21584.000 & 25.130 & -1098.252 & 0.354 & 81.860 & 39.160 \\
+dqn & 0.660 & 0.340 & 86.240 & 156.330 & 1.927 & 1.137 & 0.894 & 94.410 & 29293.000 & 38.980 & -474.499 & 0.212 & 86.240 & 59.920 \\
+ppo & 0.800 & 0.200 & 73.940 & 152.117 & 1.842 & 1.173 & 0.857 & 79.930 & 30476.000 & 35.060 & -704.732 & 0.319 & 73.940 & 51.150 \\
+adaptive\_safe\_ppo & 0.540 & 0.460 & 92.360 & 158.667 & 1.973 & 1.210 & 0.867 & 131.200 & 41818.000 & 12.310 & -4378.943 & 0.303 & 92.360 & 24.470 \\
+\bottomrule
+\end{tabular}
+\end{table}

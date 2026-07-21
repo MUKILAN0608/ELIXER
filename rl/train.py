@@ -9,7 +9,7 @@ from collections import deque
 import torch
 
 from env.trauma_env import TraumaEnv
-from agent import ELIXIRAgent
+from rl.agent import ELIXIRAgent
 
 
 # ------------------------------------------------------------

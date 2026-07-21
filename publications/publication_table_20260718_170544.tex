@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering
+\caption{Benchmark comparison on trauma resuscitation simulator (mean $\pm$ 95\% CI).}
+\label{tab:elixir-benchmark}
+\begin{tabular}{lcccc}
+\toprule
+Policy & Mortality (\%) & Survival Time & Const. Viol. & Organ Damage \\
+\midrule
+Random & 82.0 [73.3, 88.3] & 75.8 [68.2, 83.4] & 36.9 & 0.298 \\
+Heuristic & 71.0 [61.5, 79.0] & 79.3 [72.7, 86.3] & 24.2 & 0.372 \\
+Expert & 71.0 [61.5, 79.0] & 81.0 [74.4, 87.7] & 25.0 & 0.360 \\
+\textbf{Adaptive Safe PPO (Ours)} & 86.0 [77.9, 91.5] & 78.2 [71.9, 84.6] & 0.0 & 0.234 \\
+\bottomrule
+\end{tabular}
+\end{table}

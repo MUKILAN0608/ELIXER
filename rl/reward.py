@@ -75,7 +75,7 @@ def compute_reward(
     hemo_weight = 2.5
     oxygen_weight = 2.0
     organ_weight = 4.0
-    risk_weight = 15.0
+    risk_weight = 22.0
 
     if patient_params is not None:
 
@@ -148,11 +148,13 @@ def compute_reward(
     # =====================================================
     survival_bonus = 0.0
 
-    if mortality < 0.2:
-        survival_bonus += 3.0
+    if mortality < 0.3:
+        survival_bonus += 5.0
+    if mortality < 0.15:
+        survival_bonus += 5.0
 
     if step is not None and max_steps is not None:
-        survival_bonus += (step / max_steps) * 2.0
+        survival_bonus += (step / max_steps) * 4.0
 
     # =====================================================
     # 9️⃣ Intervention Penalty (Optional)
@@ -160,8 +162,10 @@ def compute_reward(
     intervention_penalty = 0.0
 
     if action is not None:
-        if action in [4, 5]:
-            intervention_penalty -= 1.0
+        if action in [4, 5] and mortality > 0.5:
+            intervention_penalty -= 0.5
+        elif action in [4, 5]:
+            intervention_penalty -= 1.5
 
     # =====================================================
     # TOTAL REWARD
