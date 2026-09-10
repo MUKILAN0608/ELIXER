@@ -1,0 +1,7 @@
+cell,variant,mortality_mean,mortality_sd,base_policy
+R0_obs1.0,A,0.407,0.266,rc_safe_ppo
+R0_obs1.0,G,0.380,0.194,rc_safe_ppo
+R0_obs1.0,H,0.387,0.251,rc_safe_ppo
+R1_obs1.0,A,0.380,0.282,rc_safe_ppo
+R1_obs1.0,G,0.420,0.257,rc_safe_ppo
+R1_obs1.0,H,0.393,0.211,rc_safe_ppo

@@ -1,0 +1,90 @@
+{
+  "total_episodes": 100,
+  "deaths": 76,
+  "mortality_rate": 0.76,
+  "failure_class_counts": {
+    "early_termination": 10
+  },
+  "worst_episodes": [
+    {
+      "rank": 1,
+      "failure_class": "early_termination",
+      "survival_steps": 3,
+      "organ_damage": 0.8942253390947977,
+      "constraint_violations": 0,
+      "resource_blocked": 0
+    },
+    {
+      "rank": 2,
+      "failure_class": "early_termination",
+      "survival_steps": 3,
+      "organ_damage": 0.8942253390947977,
+      "constraint_violations": 0,
+      "resource_blocked": 0
+    },
+    {
+      "rank": 3,
+      "failure_class": "early_termination",
+      "survival_steps": 3,
+      "organ_damage": 0.8942253390947977,
+      "constraint_violations": 0,
+      "resource_blocked": 0
+    },
+    {
+      "rank": 4,
+      "failure_class": "early_termination",
+      "survival_steps": 3,
+      "organ_damage": 0.8942253390947977,
+      "constraint_violations": 0,
+      "resource_blocked": 0
+    },
+    {
+      "rank": 5,
+      "failure_class": "early_termination",
+      "survival_steps": 3,
+      "organ_damage": 0.8942253390947977,
+      "constraint_violations": 0,
+      "resource_blocked": 0
+    },
+    {
+      "rank": 6,
+      "failure_class": "early_termination",
+      "survival_steps": 3,
+      "organ_damage": 0.8942253390947977,
+      "constraint_violations": 0,
+      "resource_blocked": 0
+    },
+    {
+      "rank": 7,
+      "failure_class": "early_termination",
+      "survival_steps": 3,
+      "organ_damage": 0.8942253390947977,
+      "constraint_violations": 0,
+      "resource_blocked": 0
+    },
+    {
+      "rank": 8,
+      "failure_class": "early_termination",
+      "survival_steps": 3,
+      "organ_damage": 0.8942253390947977,
+      "constraint_violations": 0,
+      "resource_blocked": 0
+    },
+    {
+      "rank": 9,
+      "failure_class": "early_termination",
+      "survival_steps": 3,
+      "organ_damage": 0.8942253390947977,
+      "constraint_violations": 0,
+      "resource_blocked": 0
+    },
+    {
+      "rank": 10,
+      "failure_class": "early_termination",
+      "survival_steps": 3,
+      "organ_damage": 0.8942253390947977,
+      "constraint_violations": 0,
+      "resource_blocked": 0
+    }
+  ]
+}

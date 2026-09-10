@@ -1,0 +1,14 @@
+\begin{table}[htbp]
+\centering
+\caption{Benchmark comparison across policies}
+\label{tab:multiseed_results}
+\begin{tabular}{lrrrrrrrrrrrrrrr}
+\toprule
+Policy & mortality\_rate & survival\_rate & survival\_time & mean\_bp & map\_recovery & shock\_recovery & lactate\_normalization & blood\_usage & fluid\_usage & constraint\_violations & total\_reward & organ\_damage & episode\_length & safety\_interventions & resource\_blocked\_actions \\
+\midrule
+random & 0.692 & 0.308 & 63.540 & 131.436 & 1.429 & 0.869 & 0.701 & 60.324 & 25670.400 & 26.320 & -268.517 & 0.480 & 63.540 & 36.312 & 0.000 \\
+rule\_based & 0.544 & 0.456 & 82.584 & 140.590 & 1.612 & 0.910 & 0.786 & 65.384 & 21882.000 & 32.328 & -629.659 & 0.416 & 82.584 & 46.424 & 0.000 \\
+adaptive\_safe\_ppo & 0.568 & 0.432 & 76.124 & 141.064 & 1.621 & 0.981 & 0.764 & 113.996 & 36741.600 & 7.928 & -124.310 & 0.387 & 76.124 & 14.688 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

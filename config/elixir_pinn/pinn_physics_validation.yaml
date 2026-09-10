@@ -1,0 +1,6 @@
+experiment_type: pinn_physics_validation
+seed: 123
+max_steps: 120
+benchmark_episodes: 50
+logging:
+  pinn_checkpoint: models/pinn/elixir_pinn_residual.pt

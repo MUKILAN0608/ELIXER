@@ -1,14 +1,28 @@
 __pycache__/
 *.py[cod]
 *.pyo
+.pytest_cache/
 
 .venv/
 venv/
 env.bak/
+.env
 
 logs/
-models/
 elixir_model.zip
+
+# Trained RL checkpoints (keep Python modules under models/)
+models/**/*.zip
+models/**/*.pt
+models/**/*.pth
+models/**/*.ckpt
+models/**/*.onnx
+models/**/checkpoints/
+models/**/live_checkpoints/
+
+# Local scratch
+config/_tmp_*.yaml
+publication/_test_out/
 
 visualization/react-dashboard/node_modules/
 visualization/react-dashboard/dist/

@@ -1,0 +1,20 @@
+# Baseline benchmark — full resources, full observability
+seed: 42
+max_steps: 120
+experiment_type: benchmark
+algorithm: adaptive_safe_ppo
+safety_enabled: true
+use_hierarchical_safety: true
+use_transformer: true
+benchmark_episodes: 100
+total_timesteps: 0
+
+resource_constraints:
+  enabled: false
+
+observation_constraints:
+  enabled: false
+
+logging:
+  results_dir: results/
+  benchmark_checkpoint: models/mortality_focus/checkpoints/adaptive_safe_ppo_250000_steps.zip

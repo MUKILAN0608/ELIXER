@@ -1,0 +1,16 @@
+# Phase E — compare Model A/B/C across resource regimes
+seed: 42
+max_steps: 120
+experiment_type: resource_aware_eval
+benchmark_episodes: 50
+total_timesteps: 0
+safety_enabled: true
+use_transformer: true
+
+logging:
+  results_dir: results/
+  regimes: [R0, R1, R2]
+  models:
+    model_a_full_resource: models/mortality_focus/checkpoints/adaptive_safe_ppo_250000_steps.zip
+    model_b_mixed_resource: models/resource_aware_mixed/adaptive_safe_ppo.zip
+    model_c_severe_resource: models/resource_aware_severe/adaptive_safe_ppo.zip

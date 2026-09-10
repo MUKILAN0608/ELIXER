@@ -1,0 +1,92 @@
+{
+  "mean_reward_decomposition": {
+    "hemodynamic": 1.0675351080284843,
+    "oxygenation": 6.647044792274634,
+    "metabolic": -6.687917730907599,
+    "organ": 11.57192742586136,
+    "bleeding": -22.092761462132135,
+    "mortality_risk": -17.942163827419282,
+    "survival_shaping": 27.300166666666676,
+    "total": -0.13616900006930033
+  },
+  "asp_mortality": 0.74,
+  "reward_mode_comparison_rule_based": {
+    "full": {
+      "rule_based": {
+        "mortality_rate": 0.64,
+        "survival_rate": 0.36,
+        "survival_time": 83.52,
+        "mean_bp": 145.29695452200133,
+        "map_recovery": 1.7059390904400262,
+        "shock_recovery": 1.0203375080913624,
+        "lactate_normalization": 0.876516056060791,
+        "blood_usage": 72.32,
+        "fluid_usage": 21512.0,
+        "constraint_violations": 25.7,
+        "total_reward": -1001.855212726593,
+        "organ_damage": 0.34270724240649014,
+        "episode_length": 83.52,
+        "safety_interventions": 39.28,
+        "resource_blocked_actions": 0.0
+      }
+    },
+    "survival_only": {
+      "rule_based": {
+        "mortality_rate": 0.7,
+        "survival_rate": 0.30000000000000004,
+        "survival_time": 82.2,
+        "mean_bp": 145.84165127989914,
+        "map_recovery": 1.7168330255979831,
+        "shock_recovery": 1.0184969714207603,
+        "lactate_normalization": 0.8826515808105471,
+        "blood_usage": 72.74,
+        "fluid_usage": 21508.0,
+        "constraint_violations": 25.5,
+        "total_reward": -233.41263343691827,
+        "organ_damage": 0.3371612314856149,
+        "episode_length": 82.2,
+        "safety_interventions": 39.16,
+        "resource_blocked_actions": 0.0
+      }
+    },
+    "sparse": {
+      "rule_based": {
+        "mortality_rate": 0.6,
+        "survival_rate": 0.4,
+        "survival_time": 86.84,
+        "mean_bp": 145.16313698261112,
+        "map_recovery": 1.7032627396522222,
+        "shock_recovery": 1.0128526694919255,
+        "lactate_normalization": 0.8795761923789979,
+        "blood_usage": 76.98,
+        "fluid_usage": 22448.0,
+        "constraint_violations": 26.7,
+        "total_reward": -518.9618531322479,
+        "organ_damage": 0.34448573416379696,
+        "episode_length": 86.84,
+        "safety_interventions": 40.88,
+        "resource_blocked_actions": 0.0
+      }
+    },
+    "no_shaping": {
+      "rule_based": {
+        "mortality_rate": 0.6,
+        "survival_rate": 0.4,
+        "survival_time": 83.68,
+        "mean_bp": 146.17009845600845,
+        "map_recovery": 1.7234019691201692,
+        "shock_recovery": 1.0257618806783702,
+        "lactate_normalization": 0.8826464967727662,
+        "blood_usage": 71.68,
+        "fluid_usage": 21488.0,
+        "constraint_violations": 25.7,
+        "total_reward": -1086.0333904361726,
+        "organ_damage": 0.33719102670953527,
+        "episode_length": 83.68,
+        "safety_interventions": 39.06,
+        "resource_blocked_actions": 0.0
+      }
+    }
+  },
+  "note": "Mortality is simulator-defined; reward modes affect logged reward only unless retraining."
+}

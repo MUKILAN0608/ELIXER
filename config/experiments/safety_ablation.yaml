@@ -1,0 +1,12 @@
+# Safety controller ablation — modes A/B/C/D
+seed: 42
+max_steps: 120
+experiment_type: safety_ablation
+benchmark_episodes: 50
+total_timesteps: 0
+use_transformer: true
+
+logging:
+  results_dir: results/
+  modes: [A, B, C, D]
+  benchmark_checkpoint: models/mortality_focus/checkpoints/adaptive_safe_ppo_250000_steps.zip

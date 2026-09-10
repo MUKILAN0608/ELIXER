@@ -1,0 +1,206 @@
+{
+  "A": {
+    "description": "PPO without safety controller",
+    "summary": {
+      "ppo": {
+        "mortality_rate": 1.0,
+        "survival_rate": 0.0,
+        "survival_time": 40.04,
+        "mean_bp": 145.23339220903858,
+        "map_recovery": 1.7046678441807714,
+        "shock_recovery": 1.108836970425717,
+        "lactate_normalization": 0.775490540266037,
+        "blood_usage": 26.62,
+        "fluid_usage": 14594.0,
+        "constraint_violations": 0.0,
+        "total_reward": -140.10489350795746,
+        "organ_damage": 0.3568293413528096,
+        "episode_length": 40.04,
+        "safety_interventions": 0.0,
+        "resource_blocked_actions": 0.0
+      }
+    },
+    "confidence_intervals": {
+      "ppo": {
+        "mortality_rate": {
+          "low": 0.9286499658256813,
+          "high": 1.0,
+          "mean": 1.0
+        },
+        "survival_time": {
+          "low": 33.779,
+          "high": 46.34399999999998,
+          "mean": 40.04
+        },
+        "constraint_violations": {
+          "low": 0.0,
+          "high": 0.0,
+          "mean": 0.0
+        },
+        "organ_damage": {
+          "low": 0.29599780935245357,
+          "high": 0.4237319758884939,
+          "mean": 0.3568293413528096
+        },
+        "safety_interventions": {
+          "low": 0.0,
+          "high": 0.0,
+          "mean": 0.0
+        }
+      }
+    }
+  },
+  "B": {
+    "description": "PPO + hierarchical safety controller",
+    "summary": {
+      "ppo": {
+        "mortality_rate": 0.78,
+        "survival_rate": 0.21999999999999997,
+        "survival_time": 76.7,
+        "mean_bp": 153.3048632321814,
+        "map_recovery": 1.8660972646436278,
+        "shock_recovery": 1.1570028901456322,
+        "lactate_normalization": 0.8541163682937624,
+        "blood_usage": 84.32,
+        "fluid_usage": 32116.0,
+        "constraint_violations": 36.58,
+        "total_reward": -748.0505661630631,
+        "organ_damage": 0.3122742291352738,
+        "episode_length": 76.7,
+        "safety_interventions": 54.76,
+        "resource_blocked_actions": 0.0
+      }
+    },
+    "confidence_intervals": {
+      "ppo": {
+        "mortality_rate": {
+          "low": 0.6475818431054045,
+          "high": 0.8724621377569771,
+          "mean": 0.78
+        },
+        "survival_time": {
+          "low": 65.73049999999999,
+          "high": 88.12,
+          "mean": 76.7
+        },
+        "constraint_violations": {
+          "low": 31.259,
+          "high": 41.780499999999996,
+          "mean": 36.58
+        },
+        "organ_damage": {
+          "low": 0.25972961827534685,
+          "high": 0.3709484835816926,
+          "mean": 0.3122742291352738
+        },
+        "safety_interventions": {
+          "low": 46.7195,
+          "high": 62.68149999999999,
+          "mean": 54.76
+        }
+      }
+    }
+  },
+  "C": {
+    "description": "Adaptive Safe PPO without external safety at eval",
+    "summary": {
+      "adaptive_safe_ppo": {
+        "mortality_rate": 0.66,
+        "survival_rate": 0.33999999999999997,
+        "survival_time": 80.38,
+        "mean_bp": 155.66817720829485,
+        "map_recovery": 1.9133635441658967,
+        "shock_recovery": 1.170591544186609,
+        "lactate_normalization": 0.8672661345005036,
+        "blood_usage": 114.78,
+        "fluid_usage": 38134.0,
+        "constraint_violations": 0.0,
+        "total_reward": -644.5737991142273,
+        "organ_damage": 0.28500604536971164,
+        "episode_length": 80.38,
+        "safety_interventions": 0.0,
+        "resource_blocked_actions": 0.0
+      }
+    },
+    "confidence_intervals": {
+      "adaptive_safe_ppo": {
+        "mortality_rate": {
+          "low": 0.5215356854148285,
+          "high": 0.7756323036493895,
+          "mean": 0.66
+        },
+        "survival_time": {
+          "low": 69.7995,
+          "high": 91.28449999999998,
+          "mean": 80.38
+        },
+        "constraint_violations": {
+          "low": 0.0,
+          "high": 0.0,
+          "mean": 0.0
+        },
+        "organ_damage": {
+          "low": 0.23528619990736657,
+          "high": 0.3400880170294617,
+          "mean": 0.28500604536971164
+        },
+        "safety_interventions": {
+          "low": 0.0,
+          "high": 0.0,
+          "mean": 0.0
+        }
+      }
+    }
+  },
+  "D": {
+    "description": "Adaptive Safe PPO + hierarchical safety controller",
+    "summary": {
+      "adaptive_safe_ppo": {
+        "mortality_rate": 0.62,
+        "survival_rate": 0.38,
+        "survival_time": 80.86,
+        "mean_bp": 152.56839126429816,
+        "map_recovery": 1.8513678252859633,
+        "shock_recovery": 1.1274400696826654,
+        "lactate_normalization": 0.8610226572751999,
+        "blood_usage": 116.68,
+        "fluid_usage": 37506.0,
+        "constraint_violations": 9.3,
+        "total_reward": -535.4596131515503,
+        "organ_damage": 0.2864905041224189,
+        "episode_length": 80.86,
+        "safety_interventions": 20.22,
+        "resource_blocked_actions": 0.0
+      }
+    },
+    "confidence_intervals": {
+      "adaptive_safe_ppo": {
+        "mortality_rate": {
+          "low": 0.4815019502239357,
+          "high": 0.7413740415742278,
+          "mean": 0.62
+        },
+        "survival_time": {
+          "low": 68.87899999999999,
+          "high": 92.142,
+          "mean": 80.86
+        },
+        "constraint_violations": {
+          "low": 7.54,
+          "high": 11.04,
+          "mean": 9.3
+        },
+        "organ_damage": {
+          "low": 0.22638160234524538,
+          "high": 0.35508233788227567,
+          "mean": 0.2864905041224189
+        },
+        "safety_interventions": {
+          "low": 16.14,
+          "high": 24.08149999999999,
+          "mean": 20.22
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,128 @@
+{
+  "full_resource_full_obs": {
+    "with_safety": {
+      "mortality_mean": 0.3111111111111111,
+      "safety_interventions_mean": 1.5444444444444445,
+      "constraint_violations_mean": 0.0
+    },
+    "without_safety": {
+      "mortality_mean": 0.41111111111111115,
+      "safety_interventions_mean": 0.0,
+      "constraint_violations_mean": 0.0
+    },
+    "safety_mortality_delta_pp": 10.000000000000004,
+    "safety_effective": true
+  },
+  "full_resource_partial_obs": {
+    "with_safety": {
+      "mortality_mean": 0.8444444444444444,
+      "safety_interventions_mean": 47.96666666666667,
+      "constraint_violations_mean": 0.0
+    },
+    "without_safety": {
+      "mortality_mean": 0.888888888888889,
+      "safety_interventions_mean": 0.0,
+      "constraint_violations_mean": 0.0
+    },
+    "safety_mortality_delta_pp": 4.444444444444451,
+    "safety_effective": true
+  },
+  "full_resource_severe_partial_obs": {
+    "with_safety": {
+      "mortality_mean": 0.9333333333333332,
+      "safety_interventions_mean": 74.71111111111111,
+      "constraint_violations_mean": 0.0
+    },
+    "without_safety": {
+      "mortality_mean": 0.888888888888889,
+      "safety_interventions_mean": 0.0,
+      "constraint_violations_mean": 0.0
+    },
+    "safety_mortality_delta_pp": -4.444444444444429,
+    "safety_effective": false
+  },
+  "moderate_resource_full_obs": {
+    "with_safety": {
+      "mortality_mean": 1.0,
+      "safety_interventions_mean": 2.1666666666666665,
+      "constraint_violations_mean": 0.0
+    },
+    "without_safety": {
+      "mortality_mean": 1.0,
+      "safety_interventions_mean": 0.0,
+      "constraint_violations_mean": 0.0
+    },
+    "safety_mortality_delta_pp": 0.0,
+    "safety_effective": false
+  },
+  "moderate_resource_partial_obs": {
+    "with_safety": {
+      "mortality_mean": 1.0,
+      "safety_interventions_mean": 37.36666666666667,
+      "constraint_violations_mean": 0.0
+    },
+    "without_safety": {
+      "mortality_mean": 1.0,
+      "safety_interventions_mean": 0.0,
+      "constraint_violations_mean": 0.0
+    },
+    "safety_mortality_delta_pp": 0.0,
+    "safety_effective": false
+  },
+  "moderate_resource_severe_partial_obs": {
+    "with_safety": {
+      "mortality_mean": 1.0,
+      "safety_interventions_mean": 52.0,
+      "constraint_violations_mean": 0.0
+    },
+    "without_safety": {
+      "mortality_mean": 1.0,
+      "safety_interventions_mean": 0.0,
+      "constraint_violations_mean": 0.0
+    },
+    "safety_mortality_delta_pp": 0.0,
+    "safety_effective": false
+  },
+  "severe_resource_full_obs": {
+    "with_safety": {
+      "mortality_mean": 1.0,
+      "safety_interventions_mean": 2.055555555555556,
+      "constraint_violations_mean": 0.0
+    },
+    "without_safety": {
+      "mortality_mean": 1.0,
+      "safety_interventions_mean": 0.0,
+      "constraint_violations_mean": 0.0
+    },
+    "safety_mortality_delta_pp": 0.0,
+    "safety_effective": false
+  },
+  "severe_resource_partial_obs": {
+    "with_safety": {
+      "mortality_mean": 1.0,
+      "safety_interventions_mean": 21.01111111111111,
+      "constraint_violations_mean": 0.0
+    },
+    "without_safety": {
+      "mortality_mean": 1.0,
+      "safety_interventions_mean": 0.0,
+      "constraint_violations_mean": 0.0
+    },
+    "safety_mortality_delta_pp": 0.0,
+    "safety_effective": false
+  },
+  "severe_resource_severe_partial_obs": {
+    "with_safety": {
+      "mortality_mean": 1.0,
+      "safety_interventions_mean": 31.777777777777782,
+      "constraint_violations_mean": 0.0
+    },
+    "without_safety": {
+      "mortality_mean": 1.0,
+      "safety_interventions_mean": 0.0,
+      "constraint_violations_mean": 0.0
+    },
+    "safety_mortality_delta_pp": 0.0,
+    "safety_effective": false
+  }
+}

@@ -1,0 +1,5 @@
+Policy,mortality_rate,survival_rate,survival_time,mean_bp,map_recovery,shock_recovery,lactate_normalization,blood_usage,fluid_usage,constraint_violations,total_reward,organ_damage,episode_length,safety_interventions,resource_blocked_actions
+ppo_baseline/ppo,0.8000,0.2000,83.6400,156.3070,1.9261,1.2074,0.8797,92.9000,34998.0000,40.1600,-805.3812,0.2869,83.6400,60.1800,0.0000
+classical_safe_ppo/adaptive_safe_ppo,0.5800,0.4200,87.7200,154.8840,1.8977,1.1512,0.8749,127.7400,40896.0000,9.6400,-550.4577,0.2684,87.7200,21.2800,0.0000
+quantum_hybrid/adaptive_safe_ppo,0.6400,0.3600,76.4200,142.4441,1.6489,0.2699,0.7850,76.4200,0.0000,0.0000,-98.5010,0.3096,76.4200,1.7200,0.0000
+full_hybrid/adaptive_safe_ppo,0.8800,0.1200,69.5200,147.6173,1.7523,1.0378,0.8052,87.6800,25188.0000,5.9200,-508.8975,0.3327,69.5200,13.2600,0.0000

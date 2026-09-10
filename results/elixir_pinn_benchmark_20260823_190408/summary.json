@@ -1,0 +1,27 @@
+{
+  "A_rc_safe_ppo": {
+    "mortality_mean": 0.368,
+    "mortality_std": 0.14601369798755184,
+    "n_seeds": 5
+  },
+  "B_learned_dynamics": {
+    "mortality_mean": 0.492,
+    "mortality_std": 0.12049896265113653,
+    "n_seeds": 5
+  },
+  "C_pinn_reconstruction": {
+    "mortality_mean": 0.42800000000000005,
+    "mortality_std": 0.16828547174370104,
+    "n_seeds": 5
+  },
+  "D_pinn_uncertainty": {
+    "mortality_mean": 0.596,
+    "mortality_std": 0.10899541274750969,
+    "n_seeds": 5
+  },
+  "E_pinn_shield": {
+    "mortality_mean": 0.56,
+    "mortality_std": 0.0374165738677394,
+    "n_seeds": 5
+  }
+}

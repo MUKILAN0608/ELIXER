@@ -1,0 +1,5 @@
+policy,ppo
+ppo_baseline,"{'mortality_rate': 0.84, 'survival_rate': 0.16000000000000003, 'survival_time': 68.6, 'mean_bp': 149.31834625922852, 'map_recovery': 1.7863669251845704, 'shock_recovery': 1.1486401979337, 'lactate_normalization': 0.84201557135582, 'blood_usage': 75.72, 'fluid_usage': 28678.0, 'constraint_violations': 33.06, 'total_reward': -697.9220626068116, 'organ_damage': 0.3414655673366022, 'episode_length': 68.6, 'safety_interventions': 50.14, 'resource_blocked_actions': 0.0}"
+classical_safe_ppo,
+quantum_hybrid,
+full_hybrid,

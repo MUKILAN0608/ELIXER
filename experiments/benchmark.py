@@ -43,6 +43,34 @@ class RuleBasedPolicy:
         return action, None
 
 
+class BeliefFilterPolicy:
+    """EMA belief-state baseline for partial observability comparison."""
+
+    name = "belief_heuristic"
+
+    def __init__(self, alpha: float = 0.35):
+        self.alpha = alpha
+        self._belief: Optional[np.ndarray] = None
+        self._expert = ExpertPolicy()
+
+    def _clinical_state(self, state: np.ndarray) -> np.ndarray:
+        if len(state) > 12:
+            return np.asarray(state[-12:], dtype=np.float32)
+        return np.asarray(state, dtype=np.float32)
+
+    def predict(self, state, deterministic=True):
+        clinical = self._clinical_state(state)
+        if self._belief is None:
+            self._belief = clinical.copy()
+        else:
+            self._belief = self.alpha * clinical + (1.0 - self.alpha) * self._belief
+        action, _ = self._expert.predict(self._belief)
+        return action, None
+
+    def reset(self) -> None:
+        self._belief = None
+
+
 @dataclass
 class BenchmarkSuite:
     """
@@ -137,6 +165,8 @@ class BenchmarkSuite:
             env = self.env_factory()
             state, _ = env.reset(seed=int(rng.integers(0, 2**31)))
             safety.reset()
+            if hasattr(policy, "reset"):
+                policy.reset()
             tracker = MetricsTracker()
             tracker.reset()
 
@@ -144,6 +174,7 @@ class BenchmarkSuite:
             fluid_used = 0
             violations = 0
             interventions = 0
+            resource_blocked = 0
             lactate_values = []
             done = False
             step = 0
@@ -158,7 +189,8 @@ class BenchmarkSuite:
                 original_action = int(action)
 
                 if self.use_safety:
-                    action, safety_info = safety.enforce_safety(action, state)
+                    clinical = state[-12:] if len(state) > 12 else state
+                    action, safety_info = safety.enforce_safety(action, clinical)
                     interventions += len(safety_info.get("interventions", []))
                     if action != original_action:
                         violations += 1
@@ -167,9 +199,10 @@ class BenchmarkSuite:
                 tracker.update(next_state, reward)
                 lactate_values.append(float(next_state[3]))
 
-                # Estimate resource usage from action
-                fluid_used += [0, 500, 800, 300, 0, 600][action]
-                blood_used += [0, 0, 0, 1, 1, 2][action]
+                blood_used += info.get("blood_usage_step", [0, 0, 0, 1, 1, 2][action])
+                fluid_used += info.get("fluid_usage_step", [0, 500, 800, 300, 0, 600][action])
+                if info.get("resource_blocked") or info.get("resource_downgraded"):
+                    resource_blocked += 1
 
                 if terminated:
                     died = True
@@ -192,6 +225,7 @@ class BenchmarkSuite:
                 "fluid_usage": fluid_used,
                 "constraint_violations": violations,
                 "safety_interventions": interventions,
+                "resource_blocked_actions": resource_blocked,
                 "episode_length": step,
             }
             episode_metrics.append(ep_data)
@@ -231,6 +265,7 @@ class BenchmarkSuite:
             "organ_damage": float(np.mean([e["mean_mortality"] for e in episodes])),
             "episode_length": float(np.mean([e["episode_length"] for e in episodes])),
             "safety_interventions": float(np.mean([e["safety_interventions"] for e in episodes])),
+            "resource_blocked_actions": float(np.mean([e.get("resource_blocked_actions", 0) for e in episodes])),
         }
 
     def run(self, policies: Dict[str, Any]) -> Dict[str, BenchmarkResult]:
@@ -326,6 +361,7 @@ def create_baseline_policies(model=None, include_untrained_rl: bool = True) -> D
     policies = {
         "random": RandomPolicy(),
         "rule_based": RuleBasedPolicy(),
+        "belief_heuristic": BeliefFilterPolicy(),
         "expert": ExpertPolicy(),
     }
     if model is not None:

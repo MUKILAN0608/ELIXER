@@ -1,0 +1,21 @@
+# Partial observability study — 100% / 75% / 50% / 25% availability (derived masking)
+seed: 42
+max_steps: 120
+experiment_type: observation
+benchmark_episodes: 50
+total_timesteps: 0
+safety_enabled: true
+use_transformer: true
+
+observation_constraints:
+  mask_mode: derived
+  mask_fill: unknown
+
+policies:
+  - ppo
+  - adaptive_safe_ppo
+
+logging:
+  results_dir: results/
+  availabilities: [1.0, 0.75, 0.5, 0.25]
+  benchmark_checkpoint: models/mortality_focus/checkpoints/adaptive_safe_ppo_250000_steps.zip

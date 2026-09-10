@@ -1,0 +1,12 @@
+experiment_type: pinn_train
+seed: 42
+max_steps: 120
+benchmark_episodes: 50
+logging:
+  pinn_checkpoint: models/pinn/elixir_pinn_residual.pt
+  results_dir: results
+hyperparameters:
+  pinn_epochs: 100
+  pinn_episodes: 100
+  pinn_lr: 0.001
+  pinn_batch_size: 64

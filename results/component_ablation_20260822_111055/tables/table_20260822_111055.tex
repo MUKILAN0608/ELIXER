@@ -1,0 +1,15 @@
+\begin{table}[htbp]
+\centering
+\caption{Benchmark comparison across policies}
+\label{tab:component_ablation}
+\begin{tabular}{lrrrrrrrrrrrrrrr}
+\toprule
+Policy & mortality\_rate & survival\_rate & survival\_time & mean\_bp & map\_recovery & shock\_recovery & lactate\_normalization & blood\_usage & fluid\_usage & constraint\_violations & total\_reward & organ\_damage & episode\_length & safety\_interventions & resource\_blocked\_actions \\
+\midrule
+ppo\_baseline/ppo & 0.800 & 0.200 & 83.640 & 156.307 & 1.926 & 1.207 & 0.880 & 92.900 & 34998.000 & 40.160 & -805.381 & 0.287 & 83.640 & 60.180 & 0.000 \\
+classical\_safe\_ppo/adaptive\_safe\_ppo & 0.580 & 0.420 & 87.720 & 154.884 & 1.898 & 1.151 & 0.875 & 127.740 & 40896.000 & 9.640 & -550.458 & 0.268 & 87.720 & 21.280 & 0.000 \\
+quantum\_hybrid/adaptive\_safe\_ppo & 0.640 & 0.360 & 76.420 & 142.444 & 1.649 & 0.270 & 0.785 & 76.420 & 0.000 & 0.000 & -98.501 & 0.310 & 76.420 & 1.720 & 0.000 \\
+full\_hybrid/adaptive\_safe\_ppo & 0.880 & 0.120 & 69.520 & 147.617 & 1.752 & 1.038 & 0.805 & 87.680 & 25188.000 & 5.920 & -508.897 & 0.333 & 69.520 & 13.260 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

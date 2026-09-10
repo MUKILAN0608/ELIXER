@@ -1,0 +1,95 @@
+# ELIXIR Canonical Evaluation Protocol — Main Track / GlobalSouthAI Primary
+# All model comparisons MUST use this protocol. Only the studied variable may change.
+
+protocol_version: "1.0.0"
+name: main_track_primary
+description: >
+  Coupled resource + partial observability stress test for infrastructure-limited
+  emergency decision support. Simulation-only; not clinical validation.
+
+# Simulator
+simulator_version: "ELIXIR digital twin v1"
+reward_version: "full"  # rl/reward.py modes: full | survival_only | sparse | no_shaping
+safety_version: "hierarchical_v1"  # safety/hierarchical.py
+max_steps: 120
+
+# Scenarios & phenotypes (eval distribution)
+scenarios: null  # null = random scenario per episode (default TraumaEnv)
+phenotypes: random  # phenotype_preset
+
+# Resource regimes (see env/constraints.py RESOURCE_REGIMES)
+# R0=100%, R80=80%, R1=60%, R40=40%, R2=30%, R20=20%
+resource_regimes:
+  R0_full:
+    regime: R0
+    blood_pct: 100
+    fluid_pct: 100
+    intervention_pct: 100
+  R1_full:
+    regime: R1
+    blood_pct: 60
+    fluid_pct: 60
+    intervention_pct: 60
+  R0_partial:
+    regime: R0
+    observation_availability: 0.5
+  R1_partial:
+    regime: R1
+    observation_availability: 0.5
+  R0_severe_partial:
+    regime: R0
+    observation_availability: 0.25
+
+# Observation masking (partial observability)
+observation:
+  mask_mode: derived  # random | physiological | derived
+  mask_fill: unknown  # unknown | zero
+  derived_dims: [7, 9, 10, 11]  # organ_stress, micro, shock, mortality_risk
+
+# Multi-seed protocol
+seeds: [42, 123, 2026, 3407, 7777]
+benchmark_episodes: 50
+
+# Model checkpoints (pre-specified; no test-set checkpoint selection)
+checkpoints:
+  model_a:
+    path: models/mortality_focus/checkpoints/adaptive_safe_ppo_250000_steps.zip
+    description: Adaptive Safe PPO trained on full resources only
+  rc_safe_ppo:
+    path: models/resource_aware_mixed/adaptive_safe_ppo.zip
+    description: RC-Safe-PPO — mixed resource curriculum (Model B)
+  rc_safe_ppo_plus:
+    path: models/main_track/adaptive_safe_ppo.zip
+    description: RC-Safe-PPO++ — coupled resource+observation curriculum (negative ablation)
+
+# Baselines (no training required)
+baselines:
+  - rule_based
+  - belief_heuristic
+
+# Untrained RL baselines (debugging only — NOT primary comparisons)
+untrained_rl_baselines:
+  - ppo
+  - dqn
+  - sac
+
+# Statistical methodology
+statistics:
+  mortality_test: fisher_exact
+  ci_method: wilson_score_pooled_episodes
+  also_report: across_seed_mean_sd
+  p_value_format: "p < 0.001 for p < 0.001; never p=0.0000"
+  effect_size: "Δ mortality = heuristic - model (pp); positive = model better"
+  alpha: 0.05
+
+# Aggregation
+aggregation:
+  primary_metric: mortality_rate
+  multiseed: mean_and_std_across_seeds
+  significance: pooled_episodes_fisher_vs_heuristic
+
+# Execution
+eval_script: scripts/run_main_track_benchmark.py
+eval_config: config/experiments/neurips_main_track.yaml
+registry_output: results/experiment_registry.json
+canonical_csv: results/canonical_results.csv

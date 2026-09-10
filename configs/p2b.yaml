@@ -1,0 +1,59 @@
+# ELIXIR-P2B master experiment configuration
+version: "1.0.0"
+
+model:
+  gnn:
+    type: gat            # sage | gat
+    hidden_dim: 64
+    layers: 2
+    heads: 2             # gat only
+    dropout: 0.1
+  dynamics:
+    type: ode            # ode | cde
+    hidden_dim: 64
+    latent_dim: 32
+    solver: rk4          # euler | rk4 | dopri5 (torchdiffeq)
+    step_size: 0.25
+  constraints:
+    physics: true
+    physiology: true
+    biology: true
+  rl:
+    algorithm: rc_safe_ppo
+    checkpoint: models/resource_aware_mixed/adaptive_safe_ppo.zip
+
+# Loss weights — selected on validation split only (never test)
+weights:
+  lambda_physics: 0.2
+  lambda_physiology: 0.2
+  lambda_biology: 0.1
+  lambda_auxiliary: 0.1
+
+training:
+  seeds: [42, 43, 44, 45, 46]
+  epochs: 60
+  batch_size: 64
+  lr: 0.001
+  transition_episodes: 80
+  # trajectory-level split (no leakage): fractions of episodes
+  split:
+    train: 0.6
+    val: 0.2
+    test: 0.2
+
+evaluation:
+  observation_levels: [1.0, 0.75, 0.50, 0.25]
+  resource_levels: [R0, R1]
+  benchmark_episodes: 30
+  rl_seeds: [42, 43, 44, 45, 46]
+  multistep_horizons: [1, 5, 10, 20]
+  observation_delays: [0, 1, 2, 4]
+  data_fractions: [1.0, 0.5, 0.25, 0.1]
+
+graphs:
+  physiological: configs/physiological_graph.yaml
+  biological: configs/biological_graph.yaml
+
+logging:
+  results_dir: results/p2b
+  rc_checkpoint: models/resource_aware_mixed/adaptive_safe_ppo.zip

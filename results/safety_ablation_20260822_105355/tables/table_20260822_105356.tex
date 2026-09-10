@@ -1,0 +1,12 @@
+\begin{table}[htbp]
+\centering
+\caption{Benchmark comparison across policies}
+\label{tab:safety_ablation}
+\begin{tabular}{lrrrrrrrrrrrrrrr}
+\toprule
+Policy & mortality\_rate & survival\_rate & survival\_time & mean\_bp & map\_recovery & shock\_recovery & lactate\_normalization & blood\_usage & fluid\_usage & constraint\_violations & total\_reward & organ\_damage & episode\_length & safety\_interventions & resource\_blocked\_actions \\
+\midrule
+adaptive\_safe\_ppo & 0.700 & 0.300 & 73.680 & 146.770 & 1.735 & 1.042 & 0.823 & 105.880 & 34260.000 & 7.420 & -534.734 & 0.348 & 73.680 & 17.080 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,4 @@
+Policy,mortality_rate,survival_rate,survival_time,mean_bp,map_recovery,shock_recovery,lactate_normalization,blood_usage,fluid_usage,constraint_violations,total_reward,organ_damage,episode_length,safety_interventions,resource_blocked_actions
+random,0.6600,0.3400,66.6040,132.5979,1.4520,0.8853,0.7091,65.3160,27149.6000,28.7680,-291.7309,0.4685,66.6040,39.9240,0.0000
+rule_based,0.5520,0.4480,83.3680,140.2134,1.6043,0.9137,0.7875,64.1000,21654.0000,32.2880,-577.2990,0.4142,83.3680,46.5640,0.0000
+adaptive_safe_ppo,0.5160,0.4840,78.8520,143.0259,1.6605,1.0065,0.7818,112.5280,36732.8000,9.1480,-254.9714,0.3868,78.8520,15.6600,0.0000

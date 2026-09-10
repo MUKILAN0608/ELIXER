@@ -1,0 +1,56 @@
+{
+  "timestamp": "2026-08-22T11:58:07.663943",
+  "git_commit": "0b6604e721f10b8a6775efd8a3add7036dad5461",
+  "python_version": "3.14.3 (tags/v3.14.3:323c59a, Feb  3 2026, 16:04:56) [MSC v.1944 64 bit (AMD64)]",
+  "platform": "Windows-11-10.0.26200-SP0",
+  "seed": 42,
+  "config": {
+    "seed": 42,
+    "max_steps": 120,
+    "num_envs": 1,
+    "algorithm": "adaptive_safe_ppo",
+    "learning_mode": "pure_rl",
+    "scenario": null,
+    "severity": null,
+    "phenotype_preset": "random",
+    "safety_enabled": true,
+    "use_hierarchical_safety": true,
+    "use_transformer": true,
+    "use_quantum": false,
+    "use_neuro_symbolic": false,
+    "use_bayesian": false,
+    "use_distributional": false,
+    "use_world_model": false,
+    "use_curriculum": false,
+    "use_counterfactual": false,
+    "total_timesteps": 0,
+    "eval_episodes": 20,
+    "benchmark_episodes": 50,
+    "experiment_type": "safety_ablation",
+    "resource_constraints": {},
+    "observation_constraints": {},
+    "resource_regime": null,
+    "observation_availability": null,
+    "train_phenotypes": [],
+    "test_phenotypes": [],
+    "seeds": [],
+    "policies": [],
+    "safety_ablation_mode": null,
+    "checkpoint_path": null,
+    "hyperparameters": {
+      "transformer_seq_len": 4
+    },
+    "ablation": {},
+    "logging": {
+      "results_dir": "results/",
+      "modes": [
+        "A",
+        "B",
+        "C",
+        "D"
+      ],
+      "benchmark_checkpoint": "models/mortality_focus/checkpoints/adaptive_safe_ppo_250000_steps.zip"
+    }
+  },
+  "pytorch_version": "2.12.0+cpu"
+}

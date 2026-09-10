@@ -42,7 +42,9 @@
 - Simplified physiology (not FDA-grade simulation)
 - No real-world clinical validation
 - Discrete action abstraction (not continuous dosing)
-- Single-patient episodes (no multi-patient resource constraints)
+- Per-episode resource budgets are simulation stress-test levels, not clinical thresholds
+- Mortality risk in observation space is a simulator proxy — use observation ablation for robustness claims
+- Single-seed headline results require multi-seed confirmation (`config/experiments/multiseed.yaml`)
 
 ## Ethical Considerations
 

@@ -1,0 +1,17 @@
+experiment_type: elixir_pinn_benchmark
+seed: 42
+max_steps: 120
+benchmark_episodes: 50
+resource_regime: R0
+observation_availability: 0.5
+observation_constraints:
+  enabled: true
+  availability: 0.5
+  mask_mode: derived
+  mask_fill: unknown
+seeds: [42, 123, 2026, 3407, 7777]
+logging:
+  rc_checkpoint: models/resource_aware_mixed/adaptive_safe_ppo.zip
+  pinn_checkpoint: models/pinn/elixir_pinn_residual.pt
+hyperparameters:
+  pinn_episodes: 50

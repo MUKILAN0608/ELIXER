@@ -1,0 +1,86 @@
+[
+  {
+    "policy_id": "fair_ppo",
+    "algorithm": "PPO",
+    "seed": 42,
+    "total_timesteps": 250000,
+    "checkpoint": "models\\fair_baselines\\ppo\\ppo_250000_seed42.zip",
+    "config": {
+      "learning_rate": 0.0003,
+      "gamma": 0.99,
+      "n_steps": 2048,
+      "batch_size": 64,
+      "use_transformer": false,
+      "reward_mode": "full"
+    },
+    "runtime_seconds": 803.0593211650848,
+    "timestamp": "2026-08-22T21:44:17.575539",
+    "observation_dim": 12,
+    "action_space": "Discrete(6)",
+    "use_safety_in_training": false,
+    "resource_curriculum": null,
+    "notes": "Vanilla SB3 PPO on SafeTraumaEnv; safety applied at eval only via BenchmarkSuite."
+  },
+  {
+    "policy_id": "fair_dqn",
+    "algorithm": "DQN",
+    "seed": 42,
+    "total_timesteps": 250000,
+    "checkpoint": "models\\fair_baselines\\dqn\\dqn_250000_seed42.zip",
+    "config": {
+      "learning_rate": 0.0003,
+      "gamma": 0.99,
+      "n_steps": 2048,
+      "batch_size": 64,
+      "buffer_size": 100000,
+      "use_transformer": false
+    },
+    "runtime_seconds": 492.5098617076874,
+    "timestamp": "2026-08-22T22:00:11.714869",
+    "observation_dim": 12,
+    "action_space": "Discrete(6)",
+    "use_safety_in_training": false,
+    "resource_curriculum": null,
+    "notes": "SB3 DQN on SafeTraumaEnv; compatible with Discrete(6) action space."
+  },
+  {
+    "policy_id": "safe_ppo",
+    "algorithm": "Adaptive Safe PPO",
+    "seed": 42,
+    "total_timesteps": 250000,
+    "checkpoint": "models/mortality_focus/checkpoints/adaptive_safe_ppo_250000_steps.zip",
+    "config": {
+      "learning_rate": 0.0003,
+      "gamma": 0.99,
+      "n_steps": 2048,
+      "batch_size": 64
+    },
+    "runtime_seconds": 0.0,
+    "timestamp": "2026-08-22T22:10:09.303267",
+    "observation_dim": 48,
+    "action_space": "Discrete(6)",
+    "use_safety_in_training": true,
+    "resource_curriculum": "full_resource",
+    "notes": "Model A \u2014 full-resource Safe PPO (Belief Transformer seq_len=4)."
+  },
+  {
+    "policy_id": "rc_safe_ppo",
+    "algorithm": "RC-Safe-PPO",
+    "seed": 42,
+    "total_timesteps": 250000,
+    "checkpoint": "models/resource_aware_mixed/adaptive_safe_ppo.zip",
+    "config": {
+      "learning_rate": 0.0003,
+      "gamma": 0.99,
+      "n_steps": 2048,
+      "batch_size": 64
+    },
+    "runtime_seconds": 0.0,
+    "timestamp": "2026-08-22T22:10:09.319724",
+    "observation_dim": 48,
+    "action_space": "Discrete(6)",
+    "use_safety_in_training": true,
+    "resource_curriculum": "mixed_resource",
+    "notes": "Model B \u2014 mixed resource curriculum (primary result)."
+  }
+]

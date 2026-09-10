@@ -1,0 +1,18 @@
+experiment_type: pinn_robustness
+seed: 42
+max_steps: 120
+benchmark_episodes: 50
+seeds: [42, 123, 2026, 3407, 7777]
+phenotype_preset: random
+logging:
+  rc_checkpoint: models/resource_aware_mixed/adaptive_safe_ppo.zip
+  pinn_checkpoint: models/pinn/elixir_pinn_residual.pt
+  robustness_config: config/elixir_pinn/pinn_distribution_shift.yaml
+  conditions:
+    - name: nominal
+      resource_regime: R0
+      observation_availability: 1.0
+    - name: shift_severe
+      resource_regime: R0
+      observation_availability: 1.0
+      severity: severe

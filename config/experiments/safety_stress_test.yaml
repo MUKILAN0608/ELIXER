@@ -1,0 +1,29 @@
+# Safety stress test — hierarchical safety under coupled resource + partial obs
+seed: 42
+max_steps: 120
+experiment_type: safety_stress_test
+benchmark_episodes: 40
+total_timesteps: 0
+safety_enabled: true
+use_transformer: true
+
+observation_constraints:
+  mask_mode: derived
+  mask_fill: unknown
+
+logging:
+  results_dir: results/
+  benchmark_checkpoint: models/resource_aware_mixed/adaptive_safe_ppo.zip
+  stress_conditions:
+    - name: R0_full
+      resource_regime: R0
+      observation_availability: 1.0
+    - name: R0_partial_25
+      resource_regime: R0
+      observation_availability: 0.25
+    - name: R1_partial_50
+      resource_regime: R1
+      observation_availability: 0.5
+    - name: R1_severe_25
+      resource_regime: R1
+      observation_availability: 0.25

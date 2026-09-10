@@ -1,0 +1,15 @@
+{
+  "exit_code": 0,
+  "checkpoint": "models/pinn/elixir_pinn_residual.pt",
+  "train_metadata": {
+    "timestamp": "2026-08-23T18:36:31.448594",
+    "epochs": 80,
+    "episodes": 80,
+    "n_transitions": 3683,
+    "seed": 42,
+    "runtime_seconds": 158.84912300109863,
+    "final_loss": 6.513594680819018,
+    "checkpoint": "models\\pinn\\elixir_pinn_residual.pt",
+    "parameters": 20492
+  }
+}

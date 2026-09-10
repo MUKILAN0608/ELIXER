@@ -1,0 +1,41 @@
+# ELIXIR-P2B Biological Graph
+# Higher-level biological abstraction above raw physiological variables.
+# Each biological node aggregates one or more physiological node groups.
+# Relationships traceable to simulator coupling (simulator/engine.py) and
+# standard trauma pathophysiology (hemorrhagic shock cascade).
+#
+# NOTE: This is a coarse biological prior, NOT a claim of mechanistic fidelity.
+
+version: "1.0.0"
+
+# Biological nodes -> which physiological groups they aggregate
+nodes:
+  circulation:
+    physiological_groups: [cardiovascular, blood_oxygen_transport]
+  oxygen_transport:
+    physiological_groups: [respiratory, blood_oxygen_transport]
+  metabolic_response:
+    physiological_groups: [metabolic]
+  organ_function:
+    physiological_groups: [renal, neurological, organ]
+  systemic_reserve:
+    physiological_groups: [reserve]
+  survival_state:
+    physiological_groups: [survival]
+
+# Directed biological cascade:
+# circulation -> oxygen transport -> metabolic response -> organ function -> survival
+edges:
+  - [circulation, oxygen_transport]
+  - [oxygen_transport, metabolic_response]
+  - [metabolic_response, organ_function]
+  - [organ_function, survival_state]
+  - [systemic_reserve, survival_state]
+  - [circulation, organ_function]
+
+# Monotonic priors (documented biological expectations, used by BINN as soft constraints).
+# direction: as source biological quantity worsens, target risk should not improve.
+monotonic_priors:
+  - {driver: metabolic_response, target: survival_state, sign: positive}   # worse metabolism -> higher risk
+  - {driver: organ_function, target: survival_state, sign: positive}       # worse organ fn -> higher risk
+  - {driver: systemic_reserve, target: survival_state, sign: negative}     # more reserve -> lower risk

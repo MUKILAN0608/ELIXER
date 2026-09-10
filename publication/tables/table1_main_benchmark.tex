@@ -1,0 +1,16 @@
+\begin{table}[t]
+\centering
+\caption{Main benchmark under canonical protocol (5 seeds, mean mortality).}
+\label{tab:main}
+\begin{tabular}{lcccc}
+\toprule
+Condition & Heuristic & Model A & RC-Safe-PPO & RC-Safe-PPO++ \\
+\midrule
+R0\_full & 58.0% & 65.6% & \textbf{41.6%} & 82.8% \\
+R1\_full & 100.0% & 100.0% & \textbf{100.0%} & 100.0% \\
+R0\_partial & 77.6% & 78.0% & \textbf{84.8%} & 88.8% \\
+R1\_partial & 100.0% & 100.0% & \textbf{100.0%} & 100.0% \\
+R0\_severe\_partial & 80.0% & 81.2% & \textbf{86.0%} & 84.8% \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,26 @@
+condition,policy,policy_id,seed,episodes,mortality,survival_time,safety_violations,safety_interventions,resource_blocked,blood_usage
+R0_full,Heuristic,rule_based,42,50,0.7,79.18,24.5,38.28,0.0,71.42
+R0_full,PPO (trained),fair_ppo,42,50,0.5,97.26,0.0,3.94,10.14,183.54
+R0_full,DQN (trained),fair_dqn,42,50,0.38,97.24,1.36,3.68,0.0,139.92
+R0_full,Safe PPO,safe_ppo,42,50,0.8,84.4,0.0,24.0,0.6,122.56
+R0_full,RC-Safe-PPO,rc_safe_ppo,42,50,0.48,100.54,0.0,1.92,0.0,167.86
+R0_full,Heuristic,rule_based,123,50,0.46,96.34,33.2,40.52,0.0,63.16
+R0_full,PPO (trained),fair_ppo,123,50,0.3,97.02,0.0,2.14,14.84,173.64
+R0_full,DQN (trained),fair_dqn,123,50,0.3,84.42,0.4,1.78,0.0,99.74
+R0_full,Safe PPO,safe_ppo,123,50,0.46,85.88,0.0,13.18,3.2,105.58
+R0_full,RC-Safe-PPO,rc_safe_ppo,123,50,0.44,81.08,0.0,1.08,0.6,113.1
+R0_full,Heuristic,rule_based,2026,50,0.4,101.86,33.42,40.36,0.0,68.64
+R0_full,PPO (trained),fair_ppo,2026,50,0.32,101.72,0.0,4.36,15.58,183.94
+R0_full,DQN (trained),fair_dqn,2026,50,0.3,84.44,2.26,3.72,0.0,98.84
+R0_full,Safe PPO,safe_ppo,2026,50,0.3,94.92,0.0,19.12,3.72,127.98
+R0_full,RC-Safe-PPO,rc_safe_ppo,2026,50,0.36,97.96,0.0,1.76,1.0,129.32
+R0_full,Heuristic,rule_based,3407,50,0.54,55.74,37.7,64.98,0.0,39.66
+R0_full,PPO (trained),fair_ppo,3407,50,0.56,53.36,0.0,0.4,8.8,91.32
+R0_full,DQN (trained),fair_dqn,3407,50,0.66,41.58,0.86,2.22,0.0,46.18
+R0_full,Safe PPO,safe_ppo,3407,50,0.62,46.64,0.0,2.18,6.0,69.78
+R0_full,RC-Safe-PPO,rc_safe_ppo,3407,50,0.38,74.78,0.0,1.32,0.0,56.4
+R0_full,Heuristic,rule_based,7777,50,0.56,70.44,23.04,29.6,0.0,67.16
+R0_full,PPO (trained),fair_ppo,7777,50,0.58,68.08,0.0,3.36,8.4,127.44
+R0_full,DQN (trained),fair_dqn,7777,50,0.68,57.08,1.36,3.28,0.0,75.0
+R0_full,Safe PPO,safe_ppo,7777,50,0.84,65.32,0.0,14.76,4.08,103.4
+R0_full,RC-Safe-PPO,rc_safe_ppo,7777,50,0.56,74.04,0.0,1.38,0.0,110.58

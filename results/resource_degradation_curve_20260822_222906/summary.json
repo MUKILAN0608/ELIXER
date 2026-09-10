@@ -1,0 +1,172 @@
+{
+  "100%": {
+    "rule_based": {
+      "mortality_mean": 0.6200000000000001,
+      "mortality_std": 0.06471089552772392,
+      "survival_time_mean": 75.75,
+      "safety_violations_mean": 27.120000000000005,
+      "resource_blocked_mean": 0.0,
+      "degradation_vs_r0_pp": null
+    },
+    "fair_ppo": {
+      "mortality_mean": 0.4,
+      "mortality_std": 0.12247448713915893,
+      "survival_time_mean": 87.925,
+      "safety_violations_mean": 0.0,
+      "resource_blocked_mean": 12.485,
+      "degradation_vs_r0_pp": null
+    },
+    "safe_ppo": {
+      "mortality_mean": 0.665,
+      "mortality_std": 0.20811655388267414,
+      "survival_time_mean": 72.8,
+      "safety_violations_mean": 0.0,
+      "resource_blocked_mean": 3.375,
+      "degradation_vs_r0_pp": null
+    },
+    "rc_safe_ppo": {
+      "mortality_mean": 0.425,
+      "mortality_std": 0.15309310892394862,
+      "survival_time_mean": 87.98,
+      "safety_violations_mean": 0.0,
+      "resource_blocked_mean": 0.25,
+      "degradation_vs_r0_pp": null
+    }
+  },
+  "80%": {
+    "rule_based": {
+      "mortality_mean": 0.86,
+      "mortality_std": 0.1495827530165159,
+      "survival_time_mean": 71.68,
+      "safety_violations_mean": 27.23,
+      "resource_blocked_mean": 0.57,
+      "degradation_vs_r0_pp": 23.99999999999999
+    },
+    "fair_ppo": {
+      "mortality_mean": 0.45499999999999996,
+      "mortality_std": 0.0890926484060273,
+      "survival_time_mean": 85.125,
+      "safety_violations_mean": 0.0,
+      "resource_blocked_mean": 24.315,
+      "degradation_vs_r0_pp": 5.499999999999994
+    },
+    "safe_ppo": {
+      "mortality_mean": 1.0,
+      "mortality_std": 0.0,
+      "survival_time_mean": 63.55499999999999,
+      "safety_violations_mean": 0.0,
+      "resource_blocked_mean": 5.465,
+      "degradation_vs_r0_pp": 33.5
+    },
+    "rc_safe_ppo": {
+      "mortality_mean": 0.865,
+      "mortality_std": 0.18506755523321744,
+      "survival_time_mean": 78.795,
+      "safety_violations_mean": 0.0,
+      "resource_blocked_mean": 3.4549999999999996,
+      "degradation_vs_r0_pp": 44.0
+    }
+  },
+  "60%": {
+    "rule_based": {
+      "mortality_mean": 1.0,
+      "mortality_std": 0.0,
+      "survival_time_mean": 64.57000000000001,
+      "safety_violations_mean": 25.375,
+      "resource_blocked_mean": 1.1949999999999998,
+      "degradation_vs_r0_pp": 37.999999999999986
+    },
+    "fair_ppo": {
+      "mortality_mean": 0.48,
+      "mortality_std": 0.15652475842498528,
+      "survival_time_mean": 84.73999999999998,
+      "safety_violations_mean": 0.0,
+      "resource_blocked_mean": 37.96,
+      "degradation_vs_r0_pp": 7.9999999999999964
+    },
+    "safe_ppo": {
+      "mortality_mean": 1.0,
+      "mortality_std": 0.0,
+      "survival_time_mean": 54.529999999999994,
+      "safety_violations_mean": 0.0,
+      "resource_blocked_mean": 6.385,
+      "degradation_vs_r0_pp": 33.5
+    },
+    "rc_safe_ppo": {
+      "mortality_mean": 1.0,
+      "mortality_std": 0.0,
+      "survival_time_mean": 72.365,
+      "safety_violations_mean": 0.0,
+      "resource_blocked_mean": 6.404999999999999,
+      "degradation_vs_r0_pp": 57.49999999999999
+    }
+  },
+  "40%": {
+    "rule_based": {
+      "mortality_mean": 1.0,
+      "mortality_std": 0.0,
+      "survival_time_mean": 47.084999999999994,
+      "safety_violations_mean": 19.03,
+      "resource_blocked_mean": 1.8,
+      "degradation_vs_r0_pp": 37.999999999999986
+    },
+    "fair_ppo": {
+      "mortality_mean": 0.535,
+      "mortality_std": 0.09617692030835673,
+      "survival_time_mean": 75.82000000000001,
+      "safety_violations_mean": 0.0,
+      "resource_blocked_mean": 46.35,
+      "degradation_vs_r0_pp": 13.5
+    },
+    "safe_ppo": {
+      "mortality_mean": 1.0,
+      "mortality_std": 0.0,
+      "survival_time_mean": 38.015,
+      "safety_violations_mean": 0.0,
+      "resource_blocked_mean": 7.4799999999999995,
+      "degradation_vs_r0_pp": 33.5
+    },
+    "rc_safe_ppo": {
+      "mortality_mean": 1.0,
+      "mortality_std": 0.0,
+      "survival_time_mean": 48.44500000000001,
+      "safety_violations_mean": 0.0,
+      "resource_blocked_mean": 6.8,
+      "degradation_vs_r0_pp": 57.49999999999999
+    }
+  },
+  "30%": {
+    "rule_based": {
+      "mortality_mean": 1.0,
+      "mortality_std": 0.0,
+      "survival_time_mean": 37.684999999999995,
+      "safety_violations_mean": 14.919999999999998,
+      "resource_blocked_mean": 1.7600000000000002,
+      "degradation_vs_r0_pp": 37.999999999999986
+    },
+    "fair_ppo": {
+      "mortality_mean": 0.5200000000000001,
+      "mortality_std": 0.174463463223679,
+      "survival_time_mean": 80.06500000000001,
+      "safety_violations_mean": 0.0,
+      "resource_blocked_mean": 57.315,
+      "degradation_vs_r0_pp": 12.00000000000001
+    },
+    "safe_ppo": {
+      "mortality_mean": 1.0,
+      "mortality_std": 0.0,
+      "survival_time_mean": 32.94,
+      "safety_violations_mean": 0.0,
+      "resource_blocked_mean": 8.565,
+      "degradation_vs_r0_pp": 33.5
+    },
+    "rc_safe_ppo": {
+      "mortality_mean": 1.0,
+      "mortality_std": 0.0,
+      "survival_time_mean": 45.11,
+      "safety_violations_mean": 0.0,
+      "resource_blocked_mean": 8.97,
+      "degradation_vs_r0_pp": 57.49999999999999
+    }
+  }
+}

@@ -1,0 +1,78 @@
+{
+  "ppo_baseline": {
+    "ppo": {
+      "mortality_rate": 0.86,
+      "survival_rate": 0.14,
+      "survival_time": 73.32,
+      "mean_bp": 149.2633734723512,
+      "map_recovery": 1.7852674694470236,
+      "shock_recovery": 1.1376117230442435,
+      "lactate_normalization": 0.846110640525818,
+      "blood_usage": 80.96,
+      "fluid_usage": 30208.0,
+      "constraint_violations": 36.12,
+      "total_reward": -746.6470367765427,
+      "organ_damage": 0.34085326405711114,
+      "episode_length": 73.32,
+      "safety_interventions": 54.72,
+      "resource_blocked_actions": 0.0
+    }
+  },
+  "classical_safe_ppo": {
+    "adaptive_safe_ppo": {
+      "mortality_rate": 0.64,
+      "survival_rate": 0.36,
+      "survival_time": 78.38,
+      "mean_bp": 147.3815979632581,
+      "map_recovery": 1.7476319592651615,
+      "shock_recovery": 1.0420867256627173,
+      "lactate_normalization": 0.8340469846725465,
+      "blood_usage": 115.12,
+      "fluid_usage": 36834.0,
+      "constraint_violations": 7.32,
+      "total_reward": -441.70107915878293,
+      "organ_damage": 0.3371244509676301,
+      "episode_length": 78.38,
+      "safety_interventions": 16.82,
+      "resource_blocked_actions": 0.0
+    }
+  },
+  "quantum_hybrid": {
+    "adaptive_safe_ppo": {
+      "mortality_rate": 0.7,
+      "survival_rate": 0.30000000000000004,
+      "survival_time": 74.64,
+      "mean_bp": 143.58250085177468,
+      "map_recovery": 1.6716500170354942,
+      "shock_recovery": 0.2601783641267447,
+      "lactate_normalization": 0.7880027186870575,
+      "blood_usage": 74.64,
+      "fluid_usage": 0.0,
+      "constraint_violations": 0.0,
+      "total_reward": -245.7151866197586,
+      "organ_damage": 0.296900984602836,
+      "episode_length": 74.64,
+      "safety_interventions": 2.26,
+      "resource_blocked_actions": 0.0
+    }
+  },
+  "full_hybrid": {
+    "adaptive_safe_ppo": {
+      "mortality_rate": 0.74,
+      "survival_rate": 0.26,
+      "survival_time": 79.7,
+      "mean_bp": 153.11042109287024,
+      "map_recovery": 1.862208421857405,
+      "shock_recovery": 1.1118822549384793,
+      "lactate_normalization": 0.8437017149925233,
+      "blood_usage": 97.98,
+      "fluid_usage": 28458.0,
+      "constraint_violations": 5.76,
+      "total_reward": -449.1002072429657,
+      "organ_damage": 0.28577801044619056,
+      "episode_length": 79.7,
+      "safety_interventions": 13.02,
+      "resource_blocked_actions": 0.0
+    }
+  }
+}

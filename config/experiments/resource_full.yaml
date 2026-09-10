@@ -1,0 +1,21 @@
+# Resource constraint study — R0 (full), R1 (moderate), R2 (severe)
+seed: 42
+max_steps: 120
+experiment_type: resource
+benchmark_episodes: 50
+total_timesteps: 0
+safety_enabled: true
+use_transformer: true
+
+policies:
+  - random
+  - rule_based
+  - expert
+  - ppo
+  - dqn
+  - adaptive_safe_ppo
+
+logging:
+  results_dir: results/
+  regimes: [R0, R1, R2]
+  benchmark_checkpoint: models/mortality_focus/checkpoints/adaptive_safe_ppo_250000_steps.zip

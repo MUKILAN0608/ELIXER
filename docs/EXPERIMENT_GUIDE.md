@@ -22,6 +22,62 @@ python -m experiments.run_experiment --benchmark-only
 python -m experiments.run_experiment --ablation-only
 ```
 
+## Research Experiments
+
+Reproducible studies for NeurIPS-grade evaluation:
+
+```bash
+# Resource constraints (R0 / R1 / R2)
+python experiments/run_experiment.py --config config/experiments/resource_full.yaml --benchmark-only
+
+# Partial observability (100% / 75% / 50% / 25%)
+python experiments/run_experiment.py --config config/experiments/observation_100.yaml --benchmark-only
+
+# Safety controller ablation (modes A–D)
+python experiments/run_experiment.py --config config/experiments/safety_ablation.yaml --benchmark-only
+
+# Safety stress test (coupled resource + partial obs)
+python experiments/run_experiment.py --config config/experiments/safety_stress_test.yaml --benchmark-only
+
+# Distribution shift across patient phenotypes
+python experiments/run_experiment.py --config config/experiments/distribution_shift.yaml --benchmark-only
+
+# Multi-seed evaluation (42, 123, 2026, 3407, 7777)
+python experiments/run_experiment.py --config config/experiments/multiseed.yaml --benchmark-only
+
+# Component ablation (classical vs quantum vs full hybrid)
+python -m experiments.run_experiment --config config/experiments/component_ablation.yaml --benchmark-only
+
+# Observation delay (0/1/2/4/8 steps)
+python -m experiments.run_experiment --config config/experiments/observation_delay.yaml --benchmark-only
+
+# Mask-mode validation (random vs physiological vs derived)
+python -m experiments.run_experiment --config config/experiments/observation_mask_validation.yaml --benchmark-only
+
+# Cross-scenario generalization
+python -m experiments.run_experiment --config config/experiments/cross_scenario.yaml --benchmark-only
+
+# Resource Pareto analysis (extended regimes)
+python -m experiments.run_experiment --config config/experiments/pareto_analysis.yaml --benchmark-only
+
+# Failure analysis + counterfactual regret
+python -m experiments.run_experiment --config config/experiments/failure_analysis.yaml --benchmark-only
+python -m experiments.run_experiment --config config/experiments/counterfactual.yaml --benchmark-only
+
+# Reward ablation study
+python -m experiments.run_experiment --config config/experiments/reward_ablation.yaml --benchmark-only
+
+# Resource-aware Model A/B/C comparison (after training)
+python -m experiments.run_experiment --config config/experiments/resource_aware_eval.yaml --benchmark-only
+
+# Resource-aware training (Phase E)
+python scripts/train_resource_aware.py --curriculum mixed --timesteps 100000
+```
+
+Results → `results/<experiment>_<timestamp>/` (config, metrics CSV, JSON, figures).
+
+See [`docs/RESOURCE_CONSTRAINTS.md`](docs/RESOURCE_CONSTRAINTS.md) · [`docs/REPRODUCIBILITY.md`](docs/REPRODUCIBILITY.md)
+
 ## Configuration
 
 Edit `config/default_experiment.yaml` or create a custom JSON config:

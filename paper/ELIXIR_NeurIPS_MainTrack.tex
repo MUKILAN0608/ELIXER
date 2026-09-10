@@ -1,0 +1,101 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{booktabs}
+\usepackage{hyperref}
+\usepackage{amsmath}
+
+\title{Safe Reinforcement Learning under Coupled Resource and Observation Constraints:\\
+A Benchmark and Curriculum Method for Emergency Decision Support}
+\author{Anonymous Authors}
+\date{NeurIPS 2026 (Main Track Submission Draft)}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Reinforcement learning for sequential decision-making under safety constraints is typically evaluated with full observability and unlimited resources. Emergency care in infrastructure-limited settings violates both assumptions \emph{simultaneously}. We formalize \textbf{coupled constrained MDPs} (CC-MDPs) where treatment budgets and observation quality co-vary, and introduce \textbf{RC-Safe-PPO++}: hierarchical safety control, belief-transformer temporal encoding, and a \textbf{coupled resource--observation curriculum} during training. On the open ELIXIR trauma simulator, RC-Safe-PPO (resource-only curriculum) achieves \textbf{41.6\%} simulated mortality at R0 full observation vs.\ \textbf{58.0\%} for heuristics ($p<0.001$, 5 seeds). This advantage is \emph{not} preserved under resource scarcity or partial observability. RC-Safe-PPO++ (coupled curriculum) regressed to 82.8\% at R0---a documented negative ablation. We release a pre-registered benchmark with multiseed statistics, Wilson confidence intervals, directional hypothesis tests, and automated claim classification. \textbf{Simulation-only; not clinical evidence.}
+\end{abstract}
+
+\section{Introduction}
+Safe RL methods (CPO, Lagrangian PPO, shielding) address constraint satisfaction but rarely evaluate under \emph{coupled} resource scarcity and partial observability---the norm in low-resource emergency departments. Prior clinical RL work often assumes full monitoring and unconstrained intervention budgets.
+
+\textbf{Contributions:}
+\begin{enumerate}
+    \item \textbf{CC-MDP formulation} coupling resource budgets $B_t$ and observation maps $\mathcal{M}_\alpha$ with a pre-registered evaluation protocol.
+    \item \textbf{RC-Safe-PPO++}: safe RL + belief encoding + \emph{joint} curriculum over $(B, \alpha)$ during training.
+    \item \textbf{Open benchmark} with 17 study types, multiseed aggregation, Wilson CIs, and honest negative results.
+    \item \textbf{Empirical evidence} that resource-aware curriculum training improves RL at R0 full obs; coupled curriculum ablation regressed; partial observability remains an open failure mode.
+\end{enumerate}
+
+\section{Coupled Constrained MDP}
+We model trauma resuscitation as a CC-MDP $(\mathcal{S}, \mathcal{A}, P, R, B, \mathcal{M}, \gamma)$ where $B$ specifies per-episode blood/fluid/intervention budgets and $\mathcal{M}_\alpha$ masks derived physiological features at availability $\alpha \in [0,1]$. A hierarchical safety layer $\pi_{\mathrm{safe}}$ modifies proposed actions before execution. The agent optimizes expected return subject to implicit safety penalties and explicit resource exhaustion.
+
+\section{RC-Safe-PPO++}
+Building on Adaptive Safe PPO:
+\begin{itemize}
+    \item \textbf{Mixed resource curriculum}: sample R0--R2 per episode (RC-Safe-PPO baseline).
+    \item \textbf{Coupled curriculum (new)}: jointly sample $(B, \alpha)$ from $\{R0,\ldots,R2\} \times \{1.0, 0.75, 0.5, 0.25\}$ so training matches evaluation stress.
+    \item \textbf{Resource-efficiency shaping}: penalize usage proportional to budget scarcity.
+    \item \textbf{Belief Transformer}: stack $T{=}4$ masked observations for partial observability.
+    \item \textbf{Hierarchical safety}: 5-level controller at train and eval.
+\end{itemize}
+
+\section{Experimental Protocol}
+\textbf{Primary protocol:} regimes R0/R1, observation availability $\{100\%, 50\%, 25\%\}$, derived masking, 5 seeds $\times$ 50 episodes, Wilson 95\% CIs, Fisher exact tests with directional reporting.
+
+\textbf{Models:} heuristic, belief-filter heuristic, Model A (full-resource RL), RC-Safe-PPO (resource curriculum), RC-Safe-PPO++ (coupled curriculum).
+
+\textbf{Ablations:} safety controller, resource curriculum, observation curriculum, reward shaping, component (classical vs hybrid).
+
+\section{Results}
+
+\subsection{Resource-only curriculum (RC-Safe-PPO, multiseed)}
+\begin{table}[h]
+\centering
+\begin{tabular}{lccc}
+\toprule
+Condition & Heuristic & Model A & RC-Safe-PPO \\
+\midrule
+R0 (full obs) & 58.0\% & 65.6\% & \textbf{41.6\%} \\
+R1 (full obs) & 100\% & 100\% & 100\% \\
+R0 (50\% obs) & 77.6\% & 78.0\% & 84.8\% \\
+\bottomrule
+\end{tabular}
+\caption{Mortality under primary protocol (5 seeds). RC-Safe-PPO wins at R0 full obs; fails under partial obs.}
+\end{table}
+
+\subsection{Coupled curriculum ablation (RC-Safe-PPO++)}
+RC-Safe-PPO++ (joint resource + observation curriculum, 250k steps) \textbf{did not improve} over resource-only training:
+\begin{table}[h]
+\centering
+\begin{tabular}{lcc}
+\toprule
+Condition & RC-Safe-PPO & RC-Safe-PPO++ \\
+\midrule
+R0 (full obs) & \textbf{41.6\%} & 82.8\% \\
+R0 (50\% obs) & 84.8\% & 88.8\% \\
+R0 (25\% obs) & 86.0\% & 84.8\% \\
+\bottomrule
+\end{tabular}
+\caption{Main-track benchmark (5 seeds, Wilson CIs). Coupled curriculum regressed at R0 full obs.}
+\end{table}
+Joint observation stress during training hurt R0 performance; resource-only curriculum remains the primary model.
+
+\subsection{Safety ablation}
+PPO without safety: 100\% mortality. Adaptive Safe PPO + safety: 62\%. Safety contribution is causal.
+
+\subsection{Unconstrained multiseed}
+Heuristic: 54.4\%, ASP: 56.8\%, Random: 69.2\%. Heuristics remain competitive under idealized evaluation---motivating coupled-constraint primary protocol.
+
+\section{Limitations}
+Simulation-only; no external clinical validation. R1 universal mortality. Single simulator domain. Coupled curriculum (RC-Safe-PPO++) did not fix partial-observability failure.
+
+\section{Conclusion}
+Coupled constraints expose failure modes invisible under standard RL evaluation. Resource-aware curriculum training yields statistically significant gains at R0 full observation; coupled curriculum training regressed. We release reproducible infrastructure for constrained safe RL research.
+
+\section*{Reproducibility}
+Generate all tables: \texttt{python publication/generate\_results.py}
+
+Evaluate: \texttt{python scripts/run\_main\_track\_benchmark.py}
+
+\end{document}

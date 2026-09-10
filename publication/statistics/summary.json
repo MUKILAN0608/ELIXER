@@ -1,0 +1,42 @@
+{
+  "primary_benchmark": "neurips_main_track_20260822_165906",
+  "git_commit": "0b6604e721f10b8a6775efd8a3add7036dad5461",
+  "primary_table": {
+    "R0_full": {
+      "heuristic": 0.5800000000000001,
+      "belief_heuristic": 0.5599999999999999,
+      "model_a": 0.6559999999999999,
+      "rc_safe_ppo": 0.41600000000000004,
+      "rc_safe_ppo_plus": 0.828
+    },
+    "R1_full": {
+      "heuristic": 1.0,
+      "belief_heuristic": 0.9720000000000001,
+      "model_a": 1.0,
+      "rc_safe_ppo": 1.0,
+      "rc_safe_ppo_plus": 1.0
+    },
+    "R0_partial": {
+      "heuristic": 0.776,
+      "belief_heuristic": 0.728,
+      "model_a": 0.78,
+      "rc_safe_ppo": 0.8480000000000001,
+      "rc_safe_ppo_plus": 0.8879999999999999
+    },
+    "R1_partial": {
+      "heuristic": 1.0,
+      "belief_heuristic": 1.0,
+      "model_a": 1.0,
+      "rc_safe_ppo": 1.0,
+      "rc_safe_ppo_plus": 1.0
+    },
+    "R0_severe_partial": {
+      "heuristic": 0.8,
+      "belief_heuristic": 0.8039999999999999,
+      "model_a": 0.8119999999999999,
+      "rc_safe_ppo": 0.86,
+      "rc_safe_ppo_plus": 0.8480000000000001
+    }
+  },
+  "r0_full_delta_pp": 16.400000000000002
+}

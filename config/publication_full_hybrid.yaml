@@ -32,6 +32,6 @@ logging:
   log_dir: logs/
   model_dir: models/full_hybrid/
   checkpoint_dir: models/full_hybrid/checkpoints/
-  benchmark_checkpoint: models/full_hybrid/checkpoints/adaptive_safe_ppo_20000_steps.zip
+  benchmark_checkpoint: models/full_hybrid/checkpoints/adaptive_safe_ppo_30000_steps.zip
   use_tensorboard: false
   use_wandb: false

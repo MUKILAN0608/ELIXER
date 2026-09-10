@@ -1,0 +1,784 @@
+{
+  "matrix": {
+    "100%": {
+      "100%": {
+        "mortality_mean": 0.4875,
+        "mortality_std": 0.07660323462854264,
+        "n": 10
+      },
+      "50%": {
+        "mortality_mean": 0.7750000000000001,
+        "mortality_std": 0.18521758975744057,
+        "n": 10
+      },
+      "25%": {
+        "mortality_mean": 0.845,
+        "mortality_std": 0.1644857305530044,
+        "n": 10
+      }
+    },
+    "60%": {
+      "100%": {
+        "mortality_mean": 1.0,
+        "mortality_std": 0.0,
+        "n": 10
+      },
+      "50%": {
+        "mortality_mean": 1.0,
+        "mortality_std": 0.0,
+        "n": 10
+      },
+      "25%": {
+        "mortality_mean": 1.0,
+        "mortality_std": 0.0,
+        "n": 10
+      }
+    },
+    "30%": {
+      "100%": {
+        "mortality_mean": 1.0,
+        "mortality_std": 0.0,
+        "n": 10
+      },
+      "50%": {
+        "mortality_mean": 1.0,
+        "mortality_std": 0.0,
+        "n": 10
+      },
+      "25%": {
+        "mortality_mean": 1.0,
+        "mortality_std": 0.0,
+        "n": 10
+      }
+    }
+  },
+  "effects": {
+    "resource_main_effect_pp": 29.75,
+    "observation_main_effect_pp": 11.916666666666664,
+    "interaction_residual_pp": 9.583333333333332,
+    "grand_mean_mortality": 0.9008333333333334,
+    "policy": "rc_safe_ppo"
+  },
+  "rows": [
+    {
+      "resource": "100%",
+      "observation": "100%",
+      "policy": "rule_based",
+      "seed": 42,
+      "mortality": 0.525,
+      "safety_violations": 29.25
+    },
+    {
+      "resource": "100%",
+      "observation": "100%",
+      "policy": "rc_safe_ppo",
+      "seed": 42,
+      "mortality": 0.525,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "100%",
+      "observation": "100%",
+      "policy": "rule_based",
+      "seed": 123,
+      "mortality": 0.45,
+      "safety_violations": 34.825
+    },
+    {
+      "resource": "100%",
+      "observation": "100%",
+      "policy": "rc_safe_ppo",
+      "seed": 123,
+      "mortality": 0.325,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "100%",
+      "observation": "100%",
+      "policy": "rule_based",
+      "seed": 2026,
+      "mortality": 0.525,
+      "safety_violations": 31.3
+    },
+    {
+      "resource": "100%",
+      "observation": "100%",
+      "policy": "rc_safe_ppo",
+      "seed": 2026,
+      "mortality": 0.4,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "100%",
+      "observation": "100%",
+      "policy": "rule_based",
+      "seed": 3407,
+      "mortality": 0.525,
+      "safety_violations": 39.5
+    },
+    {
+      "resource": "100%",
+      "observation": "100%",
+      "policy": "rc_safe_ppo",
+      "seed": 3407,
+      "mortality": 0.55,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "100%",
+      "observation": "100%",
+      "policy": "rule_based",
+      "seed": 7777,
+      "mortality": 0.575,
+      "safety_violations": 23.7
+    },
+    {
+      "resource": "100%",
+      "observation": "100%",
+      "policy": "rc_safe_ppo",
+      "seed": 7777,
+      "mortality": 0.475,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "100%",
+      "observation": "50%",
+      "policy": "rule_based",
+      "seed": 42,
+      "mortality": 0.85,
+      "safety_violations": 5.95
+    },
+    {
+      "resource": "100%",
+      "observation": "50%",
+      "policy": "rc_safe_ppo",
+      "seed": 42,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "100%",
+      "observation": "50%",
+      "policy": "rule_based",
+      "seed": 123,
+      "mortality": 0.775,
+      "safety_violations": 1.75
+    },
+    {
+      "resource": "100%",
+      "observation": "50%",
+      "policy": "rc_safe_ppo",
+      "seed": 123,
+      "mortality": 0.8,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "100%",
+      "observation": "50%",
+      "policy": "rule_based",
+      "seed": 2026,
+      "mortality": 0.775,
+      "safety_violations": 3.5
+    },
+    {
+      "resource": "100%",
+      "observation": "50%",
+      "policy": "rc_safe_ppo",
+      "seed": 2026,
+      "mortality": 0.8,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "100%",
+      "observation": "50%",
+      "policy": "rule_based",
+      "seed": 3407,
+      "mortality": 0.5,
+      "safety_violations": 7.325
+    },
+    {
+      "resource": "100%",
+      "observation": "50%",
+      "policy": "rc_safe_ppo",
+      "seed": 3407,
+      "mortality": 0.425,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "100%",
+      "observation": "50%",
+      "policy": "rule_based",
+      "seed": 7777,
+      "mortality": 0.825,
+      "safety_violations": 3.925
+    },
+    {
+      "resource": "100%",
+      "observation": "50%",
+      "policy": "rc_safe_ppo",
+      "seed": 7777,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "100%",
+      "observation": "25%",
+      "policy": "rule_based",
+      "seed": 42,
+      "mortality": 0.975,
+      "safety_violations": 2.475
+    },
+    {
+      "resource": "100%",
+      "observation": "25%",
+      "policy": "rc_safe_ppo",
+      "seed": 42,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "100%",
+      "observation": "25%",
+      "policy": "rule_based",
+      "seed": 123,
+      "mortality": 0.775,
+      "safety_violations": 2.15
+    },
+    {
+      "resource": "100%",
+      "observation": "25%",
+      "policy": "rc_safe_ppo",
+      "seed": 123,
+      "mortality": 0.925,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "100%",
+      "observation": "25%",
+      "policy": "rule_based",
+      "seed": 2026,
+      "mortality": 0.85,
+      "safety_violations": 1.15
+    },
+    {
+      "resource": "100%",
+      "observation": "25%",
+      "policy": "rc_safe_ppo",
+      "seed": 2026,
+      "mortality": 0.875,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "100%",
+      "observation": "25%",
+      "policy": "rule_based",
+      "seed": 3407,
+      "mortality": 0.55,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "100%",
+      "observation": "25%",
+      "policy": "rc_safe_ppo",
+      "seed": 3407,
+      "mortality": 0.575,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "100%",
+      "observation": "25%",
+      "policy": "rule_based",
+      "seed": 7777,
+      "mortality": 0.925,
+      "safety_violations": 2.275
+    },
+    {
+      "resource": "100%",
+      "observation": "25%",
+      "policy": "rc_safe_ppo",
+      "seed": 7777,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "60%",
+      "observation": "100%",
+      "policy": "rule_based",
+      "seed": 42,
+      "mortality": 1.0,
+      "safety_violations": 21.4
+    },
+    {
+      "resource": "60%",
+      "observation": "100%",
+      "policy": "rc_safe_ppo",
+      "seed": 42,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "60%",
+      "observation": "100%",
+      "policy": "rule_based",
+      "seed": 123,
+      "mortality": 1.0,
+      "safety_violations": 25.25
+    },
+    {
+      "resource": "60%",
+      "observation": "100%",
+      "policy": "rc_safe_ppo",
+      "seed": 123,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "60%",
+      "observation": "100%",
+      "policy": "rule_based",
+      "seed": 2026,
+      "mortality": 1.0,
+      "safety_violations": 23.975
+    },
+    {
+      "resource": "60%",
+      "observation": "100%",
+      "policy": "rc_safe_ppo",
+      "seed": 2026,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "60%",
+      "observation": "100%",
+      "policy": "rule_based",
+      "seed": 3407,
+      "mortality": 1.0,
+      "safety_violations": 32.75
+    },
+    {
+      "resource": "60%",
+      "observation": "100%",
+      "policy": "rc_safe_ppo",
+      "seed": 3407,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "60%",
+      "observation": "100%",
+      "policy": "rule_based",
+      "seed": 7777,
+      "mortality": 1.0,
+      "safety_violations": 14.45
+    },
+    {
+      "resource": "60%",
+      "observation": "100%",
+      "policy": "rc_safe_ppo",
+      "seed": 7777,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "60%",
+      "observation": "50%",
+      "policy": "rule_based",
+      "seed": 42,
+      "mortality": 1.0,
+      "safety_violations": 1.625
+    },
+    {
+      "resource": "60%",
+      "observation": "50%",
+      "policy": "rc_safe_ppo",
+      "seed": 42,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "60%",
+      "observation": "50%",
+      "policy": "rule_based",
+      "seed": 123,
+      "mortality": 1.0,
+      "safety_violations": 0.275
+    },
+    {
+      "resource": "60%",
+      "observation": "50%",
+      "policy": "rc_safe_ppo",
+      "seed": 123,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "60%",
+      "observation": "50%",
+      "policy": "rule_based",
+      "seed": 2026,
+      "mortality": 1.0,
+      "safety_violations": 0.9
+    },
+    {
+      "resource": "60%",
+      "observation": "50%",
+      "policy": "rc_safe_ppo",
+      "seed": 2026,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "60%",
+      "observation": "50%",
+      "policy": "rule_based",
+      "seed": 3407,
+      "mortality": 1.0,
+      "safety_violations": 10.3
+    },
+    {
+      "resource": "60%",
+      "observation": "50%",
+      "policy": "rc_safe_ppo",
+      "seed": 3407,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "60%",
+      "observation": "50%",
+      "policy": "rule_based",
+      "seed": 7777,
+      "mortality": 1.0,
+      "safety_violations": 1.575
+    },
+    {
+      "resource": "60%",
+      "observation": "50%",
+      "policy": "rc_safe_ppo",
+      "seed": 7777,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "60%",
+      "observation": "25%",
+      "policy": "rule_based",
+      "seed": 42,
+      "mortality": 1.0,
+      "safety_violations": 1.575
+    },
+    {
+      "resource": "60%",
+      "observation": "25%",
+      "policy": "rc_safe_ppo",
+      "seed": 42,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "60%",
+      "observation": "25%",
+      "policy": "rule_based",
+      "seed": 123,
+      "mortality": 1.0,
+      "safety_violations": 1.05
+    },
+    {
+      "resource": "60%",
+      "observation": "25%",
+      "policy": "rc_safe_ppo",
+      "seed": 123,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "60%",
+      "observation": "25%",
+      "policy": "rule_based",
+      "seed": 2026,
+      "mortality": 1.0,
+      "safety_violations": 0.275
+    },
+    {
+      "resource": "60%",
+      "observation": "25%",
+      "policy": "rc_safe_ppo",
+      "seed": 2026,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "60%",
+      "observation": "25%",
+      "policy": "rule_based",
+      "seed": 3407,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "60%",
+      "observation": "25%",
+      "policy": "rc_safe_ppo",
+      "seed": 3407,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "60%",
+      "observation": "25%",
+      "policy": "rule_based",
+      "seed": 7777,
+      "mortality": 1.0,
+      "safety_violations": 0.725
+    },
+    {
+      "resource": "60%",
+      "observation": "25%",
+      "policy": "rc_safe_ppo",
+      "seed": 7777,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "30%",
+      "observation": "100%",
+      "policy": "rule_based",
+      "seed": 42,
+      "mortality": 1.0,
+      "safety_violations": 16.125
+    },
+    {
+      "resource": "30%",
+      "observation": "100%",
+      "policy": "rc_safe_ppo",
+      "seed": 42,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "30%",
+      "observation": "100%",
+      "policy": "rule_based",
+      "seed": 123,
+      "mortality": 1.0,
+      "safety_violations": 12.2
+    },
+    {
+      "resource": "30%",
+      "observation": "100%",
+      "policy": "rc_safe_ppo",
+      "seed": 123,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "30%",
+      "observation": "100%",
+      "policy": "rule_based",
+      "seed": 2026,
+      "mortality": 1.0,
+      "safety_violations": 15.8
+    },
+    {
+      "resource": "30%",
+      "observation": "100%",
+      "policy": "rc_safe_ppo",
+      "seed": 2026,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "30%",
+      "observation": "100%",
+      "policy": "rule_based",
+      "seed": 3407,
+      "mortality": 1.0,
+      "safety_violations": 12.65
+    },
+    {
+      "resource": "30%",
+      "observation": "100%",
+      "policy": "rc_safe_ppo",
+      "seed": 3407,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "30%",
+      "observation": "100%",
+      "policy": "rule_based",
+      "seed": 7777,
+      "mortality": 1.0,
+      "safety_violations": 15.5
+    },
+    {
+      "resource": "30%",
+      "observation": "100%",
+      "policy": "rc_safe_ppo",
+      "seed": 7777,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "30%",
+      "observation": "50%",
+      "policy": "rule_based",
+      "seed": 42,
+      "mortality": 1.0,
+      "safety_violations": 0.45
+    },
+    {
+      "resource": "30%",
+      "observation": "50%",
+      "policy": "rc_safe_ppo",
+      "seed": 42,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "30%",
+      "observation": "50%",
+      "policy": "rule_based",
+      "seed": 123,
+      "mortality": 1.0,
+      "safety_violations": 0.1
+    },
+    {
+      "resource": "30%",
+      "observation": "50%",
+      "policy": "rc_safe_ppo",
+      "seed": 123,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "30%",
+      "observation": "50%",
+      "policy": "rule_based",
+      "seed": 2026,
+      "mortality": 1.0,
+      "safety_violations": 0.05
+    },
+    {
+      "resource": "30%",
+      "observation": "50%",
+      "policy": "rc_safe_ppo",
+      "seed": 2026,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "30%",
+      "observation": "50%",
+      "policy": "rule_based",
+      "seed": 3407,
+      "mortality": 1.0,
+      "safety_violations": 1.5
+    },
+    {
+      "resource": "30%",
+      "observation": "50%",
+      "policy": "rc_safe_ppo",
+      "seed": 3407,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "30%",
+      "observation": "50%",
+      "policy": "rule_based",
+      "seed": 7777,
+      "mortality": 1.0,
+      "safety_violations": 1.25
+    },
+    {
+      "resource": "30%",
+      "observation": "50%",
+      "policy": "rc_safe_ppo",
+      "seed": 7777,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "30%",
+      "observation": "25%",
+      "policy": "rule_based",
+      "seed": 42,
+      "mortality": 1.0,
+      "safety_violations": 0.275
+    },
+    {
+      "resource": "30%",
+      "observation": "25%",
+      "policy": "rc_safe_ppo",
+      "seed": 42,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "30%",
+      "observation": "25%",
+      "policy": "rule_based",
+      "seed": 123,
+      "mortality": 1.0,
+      "safety_violations": 0.15
+    },
+    {
+      "resource": "30%",
+      "observation": "25%",
+      "policy": "rc_safe_ppo",
+      "seed": 123,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "30%",
+      "observation": "25%",
+      "policy": "rule_based",
+      "seed": 2026,
+      "mortality": 1.0,
+      "safety_violations": 0.025
+    },
+    {
+      "resource": "30%",
+      "observation": "25%",
+      "policy": "rc_safe_ppo",
+      "seed": 2026,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "30%",
+      "observation": "25%",
+      "policy": "rule_based",
+      "seed": 3407,
+      "mortality": 1.0,
+      "safety_violations": 0.05
+    },
+    {
+      "resource": "30%",
+      "observation": "25%",
+      "policy": "rc_safe_ppo",
+      "seed": 3407,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    },
+    {
+      "resource": "30%",
+      "observation": "25%",
+      "policy": "rule_based",
+      "seed": 7777,
+      "mortality": 1.0,
+      "safety_violations": 0.175
+    },
+    {
+      "resource": "30%",
+      "observation": "25%",
+      "policy": "rc_safe_ppo",
+      "seed": 7777,
+      "mortality": 1.0,
+      "safety_violations": 0.0
+    }
+  ]
+}

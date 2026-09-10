@@ -1,0 +1,172 @@
+{
+  "rule_based": {
+    "mortality_rate": {
+      "baseline_mean": 0.86,
+      "policy_mean": 0.69,
+      "t_statistic": NaN,
+      "p_value": 0.006338400263756397,
+      "significant_005": true,
+      "significant_001": true
+    },
+    "survival_time": {
+      "baseline_mean": 76.39,
+      "policy_mean": 79.36,
+      "t_statistic": 0.5892681519664663,
+      "p_value": 0.5563564337828123,
+      "significant_005": false,
+      "significant_001": false
+    },
+    "constraint_violations": {
+      "baseline_mean": 37.93,
+      "policy_mean": 24.37,
+      "t_statistic": -6.038662831594885,
+      "p_value": 9.592435388686187e-09,
+      "significant_005": true,
+      "significant_001": true
+    },
+    "organ_damage": {
+      "baseline_mean": 0.2964686898633974,
+      "policy_mean": 0.36107774034806345,
+      "t_statistic": 2.8757451417140105,
+      "p_value": 0.0045010191853889015,
+      "significant_005": true,
+      "significant_001": true
+    }
+  },
+  "expert": {
+    "mortality_rate": {
+      "baseline_mean": 0.86,
+      "policy_mean": 0.73,
+      "t_statistic": NaN,
+      "p_value": 0.034734476465598206,
+      "significant_005": true,
+      "significant_001": false
+    },
+    "survival_time": {
+      "baseline_mean": 76.39,
+      "policy_mean": 75.91,
+      "t_statistic": -0.09619921621780214,
+      "p_value": 0.9234604698608914,
+      "significant_005": false,
+      "significant_001": false
+    },
+    "constraint_violations": {
+      "baseline_mean": 37.93,
+      "policy_mean": 23.36,
+      "t_statistic": -6.52001626341793,
+      "p_value": 7.966756425760271e-10,
+      "significant_005": true,
+      "significant_001": true
+    },
+    "organ_damage": {
+      "baseline_mean": 0.2964686898633974,
+      "policy_mean": 0.36411881080716446,
+      "t_statistic": 2.940750534521416,
+      "p_value": 0.0036794333550000564,
+      "significant_005": true,
+      "significant_001": true
+    }
+  },
+  "dqn": {
+    "mortality_rate": {
+      "baseline_mean": 0.86,
+      "policy_mean": 0.83,
+      "t_statistic": NaN,
+      "p_value": 0.6964729281514784,
+      "significant_005": false,
+      "significant_001": false
+    },
+    "survival_time": {
+      "baseline_mean": 76.39,
+      "policy_mean": 69.14,
+      "t_statistic": -1.343491481560274,
+      "p_value": 0.18065739362400784,
+      "significant_005": false,
+      "significant_001": false
+    },
+    "constraint_violations": {
+      "baseline_mean": 37.93,
+      "policy_mean": 52.22,
+      "t_statistic": 3.870013033211932,
+      "p_value": 0.00015769489311731984,
+      "significant_005": true,
+      "significant_001": true
+    },
+    "organ_damage": {
+      "baseline_mean": 0.2964686898633974,
+      "policy_mean": 0.4171599440699083,
+      "t_statistic": 4.594243297668087,
+      "p_value": 7.749014642011875e-06,
+      "significant_005": true,
+      "significant_001": true
+    }
+  },
+  "ppo": {
+    "mortality_rate": {
+      "baseline_mean": 0.86,
+      "policy_mean": 0.83,
+      "t_statistic": NaN,
+      "p_value": 0.6964729281514784,
+      "significant_005": false,
+      "significant_001": false
+    },
+    "survival_time": {
+      "baseline_mean": 76.39,
+      "policy_mean": 77.09,
+      "t_statistic": 0.13248414830404953,
+      "p_value": 0.8947359913949997,
+      "significant_005": false,
+      "significant_001": false
+    },
+    "constraint_violations": {
+      "baseline_mean": 37.93,
+      "policy_mean": 36.52,
+      "t_statistic": -0.538104952938443,
+      "p_value": 0.5911098652435928,
+      "significant_005": false,
+      "significant_001": false
+    },
+    "organ_damage": {
+      "baseline_mean": 0.2964686898633974,
+      "policy_mean": 0.29683009965738555,
+      "t_statistic": 0.013788880179128713,
+      "p_value": 0.9890123846708186,
+      "significant_005": false,
+      "significant_001": false
+    }
+  },
+  "adaptive_safe_ppo": {
+    "mortality_rate": {
+      "baseline_mean": 0.86,
+      "policy_mean": 0.62,
+      "t_statistic": NaN,
+      "p_value": 0.0001738571499557057,
+      "significant_005": true,
+      "significant_001": true
+    },
+    "survival_time": {
+      "baseline_mean": 76.39,
+      "policy_mean": 77.31,
+      "t_statistic": 0.16137236121440598,
+      "p_value": 0.8719690803416305,
+      "significant_005": false,
+      "significant_001": false
+    },
+    "constraint_violations": {
+      "baseline_mean": 37.93,
+      "policy_mean": 6.87,
+      "t_statistic": -15.591975276209137,
+      "p_value": 9.963928776801694e-31,
+      "significant_005": true,
+      "significant_001": true
+    },
+    "organ_damage": {
+      "baseline_mean": 0.2964686898633974,
+      "policy_mean": 0.30813460372001555,
+      "t_statistic": 0.3700874284746334,
+      "p_value": 0.7117650849296152,
+      "significant_005": false,
+      "significant_001": false
+    }
+  }
+}

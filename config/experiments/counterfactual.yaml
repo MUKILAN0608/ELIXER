@@ -1,0 +1,10 @@
+# Counterfactual action regret analysis
+seed: 42
+max_steps: 120
+experiment_type: counterfactual
+benchmark_episodes: 0
+total_timesteps: 0
+safety_enabled: false
+
+logging:
+  results_dir: results/

@@ -5,11 +5,13 @@ Thank you for contributing to ELIXIR. This project follows research-grade softwa
 ## Development Setup
 
 ```bash
-git clone <repo-url>
-cd ELIXER
+git clone <repo-url> ELIXER
+cd ELIXER/ELIXER    # folder that contains main.py and requirements.txt
 pip install -r requirements.txt
-pytest tests/ -v
+pytest tests/ -q
 ```
+
+Project README: [`../README.md`](../README.md) · Documentation index: [`README.md`](README.md).
 
 ## Code Standards
 

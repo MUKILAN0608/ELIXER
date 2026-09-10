@@ -1,0 +1,26 @@
+{
+  "n_decisions": 3,
+  "records": [
+    {
+      "step": 1,
+      "mortality_risk": 0.5073094367980957,
+      "chosen_action": 1,
+      "best_action": 5,
+      "regret": 63.59856557846069
+    },
+    {
+      "step": 2,
+      "mortality_risk": 0.42771831154823303,
+      "chosen_action": 1,
+      "best_action": 5,
+      "regret": 19.453312397003174
+    },
+    {
+      "step": 3,
+      "mortality_risk": 0.4056940972805023,
+      "chosen_action": 1,
+      "best_action": 2,
+      "regret": 39.74161171913147
+    }
+  ]
+}

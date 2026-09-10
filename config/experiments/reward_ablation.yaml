@@ -1,0 +1,13 @@
+# Reward function ablation — decomposition + mode comparison
+seed: 42
+max_steps: 120
+experiment_type: reward_ablation
+benchmark_episodes: 50
+total_timesteps: 0
+safety_enabled: true
+use_transformer: true
+
+logging:
+  results_dir: results/
+  reward_modes: [full, survival_only, sparse, no_shaping]
+  benchmark_checkpoint: models/mortality_focus/checkpoints/adaptive_safe_ppo_250000_steps.zip

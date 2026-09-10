@@ -1,0 +1,47 @@
+[
+  {
+    "claim": "Adaptive Safe PPO reduces mortality vs rule-based heuristic (multiseed, unconstrained)",
+    "status": "NOT SUPPORTED",
+    "evidence": "ASP=56.8%, heuristic=54.4% (5 seeds, 50 eps/seed)"
+  },
+  {
+    "claim": "Adaptive Safe PPO outperforms random policy (multiseed)",
+    "status": "SUPPORTED",
+    "evidence": "ASP=56.8%, random=69.2%"
+  },
+  {
+    "claim": "Policy achieves near-zero mortality under standard benchmark",
+    "status": "NOT SUPPORTED",
+    "evidence": "Single-seed benchmark mortality=67.0% (seed 42, 100 eps)"
+  },
+  {
+    "claim": "Resource scarcity degrades policy performance",
+    "status": "SUPPORTED",
+    "evidence": "R0=84.0%, R2=100.0% mortality (Adaptive Safe PPO)"
+  },
+  {
+    "claim": "Safety controller reduces mortality",
+    "status": "SUPPORTED",
+    "evidence": "PPO no safety (A)=100.0%, ASP + safety (D)=62.0%"
+  },
+  {
+    "claim": "Quantum/hybrid components improve performance",
+    "status": "NOT SUPPORTED",
+    "evidence": "Classical=64.0%, full hybrid=74.0%"
+  },
+  {
+    "claim": "RC-Safe-PPO beats heuristic under R0 primary protocol (multiseed)",
+    "status": "SUPPORTED",
+    "evidence": "RC=41.6%, heuristic=58.0% (canonical main_track)"
+  },
+  {
+    "claim": "Mixed resource curriculum training improves R0 performance",
+    "status": "SUPPORTED",
+    "evidence": "Model A=82.0%, RC-Safe-PPO (Model B)=52.0%"
+  },
+  {
+    "claim": "Clinical deployment readiness",
+    "status": "NOT SUPPORTED",
+    "evidence": "Simulation-only; no real-patient validation"
+  }
+]

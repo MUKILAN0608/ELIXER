@@ -57,28 +57,81 @@ def _apply_checkpoint_obs_config(config: ELIXIRConfig, checkpoint_path: str) -> 
 
 
 def _build_agent(config: ELIXIRConfig, resume_path: str | None = None):
-    from rl.algorithms.adaptive_safe_ppo import AdaptiveSafePPO
-
     hp = config.hyperparameters
-    agent = AdaptiveSafePPO(
-        use_transformer=config.use_transformer,
-        use_quantum=config.use_quantum,
-        use_neuro_symbolic=config.use_neuro_symbolic,
-        learning_rate=hp.get("learning_rate", 3e-4),
-        gamma=hp.get("gamma", 0.99),
-        n_steps=hp.get("n_steps", 2048),
-        batch_size=hp.get("batch_size", 64),
-        risk_penalty_weight=hp.get("risk_penalty_weight", 1.0),
-        death_penalty=hp.get("death_penalty", -100.0),
-        survival_bonus=hp.get("survival_bonus", 50.0),
-        transformer_seq_len=hp.get("transformer_seq_len", 8),
-        transformer_features_dim=hp.get("transformer_features_dim", 128),
-        transformer_layers=hp.get("transformer_layers", 2),
-        transformer_nhead=hp.get("transformer_nhead", 4),
-        quantum_n_qubits=hp.get("quantum_n_qubits", 4),
-        quantum_layers=hp.get("quantum_layers", 3),
-        symbolic_dim=hp.get("symbolic_dim", 32),
-    ).build()
+
+    if config.algorithm in ("resource_constrained_safe_ppo", "rc_safe_ppo", "main_track_rc_safe_ppo"):
+        from rl.algorithms.resource_constrained_safe_ppo import (
+            ResourceConstrainedSafePPO,
+            build_main_track_rc_safe_ppo,
+        )
+
+        if config.training_coupled_curriculum or config.algorithm == "main_track_rc_safe_ppo":
+            agent = build_main_track_rc_safe_ppo(
+                learning_rate=hp.get("learning_rate", 3e-4),
+                gamma=hp.get("gamma", 0.99),
+                n_steps=hp.get("n_steps", 2048),
+                batch_size=hp.get("batch_size", 64),
+                risk_penalty_weight=hp.get("risk_penalty_weight", 1.0),
+                death_penalty=hp.get("death_penalty", -100.0),
+                survival_bonus=hp.get("survival_bonus", 50.0),
+                transformer_seq_len=hp.get("transformer_seq_len", 4),
+                transformer_features_dim=hp.get("transformer_features_dim", 128),
+                transformer_layers=hp.get("transformer_layers", 2),
+                transformer_nhead=hp.get("transformer_nhead", 4),
+                coupled_curriculum=config.training_coupled_curriculum or "main_track",
+                resource_reward_shaping=config.resource_reward_shaping,
+                resource_reward_weight=config.resource_reward_weight,
+                reward_mode=config.reward_mode,
+                training_seed=config.seed,
+            )
+        else:
+            agent = ResourceConstrainedSafePPO(
+                use_transformer=config.use_transformer,
+                learning_rate=hp.get("learning_rate", 3e-4),
+                gamma=hp.get("gamma", 0.99),
+                n_steps=hp.get("n_steps", 2048),
+                batch_size=hp.get("batch_size", 64),
+                risk_penalty_weight=hp.get("risk_penalty_weight", 1.0),
+                death_penalty=hp.get("death_penalty", -100.0),
+                survival_bonus=hp.get("survival_bonus", 50.0),
+                transformer_seq_len=hp.get("transformer_seq_len", 4),
+                transformer_features_dim=hp.get("transformer_features_dim", 128),
+                transformer_layers=hp.get("transformer_layers", 2),
+                transformer_nhead=hp.get("transformer_nhead", 4),
+                resource_curriculum=config.training_resource_curriculum if config.use_curriculum else None,
+                resource_regimes=config.training_resource_regimes or None,
+                coupled_curriculum=None,
+                resource_reward_shaping=config.resource_reward_shaping,
+                resource_reward_weight=config.resource_reward_weight,
+                reward_mode=config.reward_mode,
+                training_seed=config.seed,
+            ).build()
+    else:
+        from rl.algorithms.adaptive_safe_ppo import AdaptiveSafePPO
+
+        agent = AdaptiveSafePPO(
+            use_transformer=config.use_transformer,
+            use_quantum=config.use_quantum,
+            use_neuro_symbolic=config.use_neuro_symbolic,
+            learning_rate=hp.get("learning_rate", 3e-4),
+            gamma=hp.get("gamma", 0.99),
+            n_steps=hp.get("n_steps", 2048),
+            batch_size=hp.get("batch_size", 64),
+            risk_penalty_weight=hp.get("risk_penalty_weight", 1.0),
+            death_penalty=hp.get("death_penalty", -100.0),
+            survival_bonus=hp.get("survival_bonus", 50.0),
+            transformer_seq_len=hp.get("transformer_seq_len", 8),
+            transformer_features_dim=hp.get("transformer_features_dim", 128),
+            transformer_layers=hp.get("transformer_layers", 2),
+            transformer_nhead=hp.get("transformer_nhead", 4),
+            quantum_n_qubits=hp.get("quantum_n_qubits", 4),
+            quantum_layers=hp.get("quantum_layers", 3),
+            symbolic_dim=hp.get("symbolic_dim", 32),
+            resource_curriculum=config.training_resource_curriculum if config.use_curriculum else None,
+            resource_regimes=config.training_resource_regimes or None,
+            reward_mode=config.reward_mode,
+            training_seed=config.seed,
+        ).build()
 
     if resume_path and Path(resume_path).exists():
         print(f"[ELIXIR] Resuming from checkpoint: {resume_path}")

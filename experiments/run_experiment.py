@@ -3,84 +3,85 @@
 from __future__ import annotations
 
 import argparse
+import sys
 from pathlib import Path
 
+ROOT = Path(__file__).resolve().parent.parent
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
 from config.experiment import ELIXIRConfig
-from experiments.ablation import AblationStudy
 from experiments.benchmark import BenchmarkSuite, create_baseline_policies
+from experiments.env_factory import make_env_factory
+from experiments.studies import STUDY_DISPATCH
+from experiments.study_utils import (
+    experiment_output_dir,
+    export_publication_copy,
+    run_benchmark_for_config,
+    save_study_artifacts,
+)
 from publication.reporter import PublicationReporter
 from reproducibility.seed import set_global_seed
 
 
-def run_experiment(config_path: str = "config/default_experiment.yaml") -> None:
+def run_experiment(config_path: str, *, train: bool = True) -> dict:
     path = Path(config_path)
-    if path.suffix == ".yaml":
-        config = ELIXIRConfig.from_yaml(str(path))
-    else:
-        config = ELIXIRConfig.from_json(str(path))
-
+    config = ELIXIRConfig.from_yaml(str(path)) if path.suffix == ".yaml" else ELIXIRConfig.from_json(str(path))
     set_global_seed(config.seed)
-    reporter = PublicationReporter(output_dir="publications")
 
-    print(f"[ELIXIR] Running experiment: {config.algorithm}")
-    print(f"[ELIXIR] Seed: {config.seed}, Mode: {config.learning_mode}")
+    exp_type = config.experiment_type or "benchmark"
+    print(f"[ELIXIR] Experiment type: {exp_type}")
+    print(f"[ELIXIR] Seed: {config.seed}")
 
-    # Train
-    if config.algorithm == "adaptive_safe_ppo":
-        from rl.algorithms.adaptive_safe_ppo import AdaptiveSafePPO
-        agent = AdaptiveSafePPO().build()
-        agent.learn(total_timesteps=config.total_timesteps)
-        agent.save(f"{config.logging['model_dir']}/adaptive_safe_ppo")
-        trained = agent
-    else:
-        from rl.agent import create_agent
-        trained, env = create_agent()
-        trained.learn(total_timesteps=config.total_timesteps)
-        trained.save(f"{config.logging['model_dir']}/elixir_model")
+    if exp_type in STUDY_DISPATCH:
+        return STUDY_DISPATCH[exp_type](config)
 
-    # Benchmark
-    policies = create_baseline_policies(model=trained)
-    suite = BenchmarkSuite(n_episodes=config.benchmark_episodes, seed=config.seed)
-    results = suite.run(policies)
-    bench_dict = {name: r.metrics for name, r in results.items()}
+    # Default: train (optional) + benchmark
+    trained = None
+    if train and config.total_timesteps > 0:
+        from scripts.train_and_benchmark import train_and_benchmark
+        return train_and_benchmark(str(path), benchmark_only=False)
 
-    reporter.save_benchmark_table(bench_dict)
-    reporter.save_latex_table(bench_dict)
-    reporter.plot_benchmark_comparison(bench_dict)
+    results = run_benchmark_for_config(config)
+    summary = {name: r.metrics for name, r in results.items()}
+    comparison = BenchmarkSuite(
+        env_factory=make_env_factory(config),
+        n_episodes=config.benchmark_episodes,
+        seed=config.seed,
+    ).compare(results, baseline="random")
 
-    # Ablation
-    ablation_output = None
-    if any(config.ablation.values()):
-        study = AblationStudy(base_config=config, n_episodes=config.eval_episodes)
-        ablation_output = study.run()
-        study.save(ablation_output)
-
-    reporter.generate_report(bench_dict, ablation_output, config.to_dict())
-    print("[ELIXIR] Experiment complete. Results saved to publications/")
+    output_dir = experiment_output_dir(config, "benchmark")
+    save_study_artifacts(
+        output_dir,
+        config,
+        {"summary": summary, "comparison": comparison},
+    )
+    export_publication_copy(output_dir, "main_benchmark", summary)
+    reporter = PublicationReporter(output_dir=str(output_dir / "tables"))
+    reporter.generate_report(summary, config=config.to_dict())
+    print(f"[ELIXIR] Benchmark complete: {output_dir}")
+    return {"output_dir": str(output_dir), "summary": summary, "comparison": comparison}
 
 
 def main():
-    parser = argparse.ArgumentParser(description="ELIXIR Experiment Runner")
-    parser.add_argument("--config", default="config/default_experiment.yaml")
+    parser = argparse.ArgumentParser(description="ELIXIR unified research experiment runner")
+    parser.add_argument("--config", default="config/experiments/baseline.yaml")
     parser.add_argument("--benchmark-only", action="store_true")
-    parser.add_argument("--ablation-only", action="store_true")
+    parser.add_argument("--no-train", action="store_true")
     args = parser.parse_args()
 
     if args.benchmark_only:
-        suite = BenchmarkSuite()
-        results = suite.run(create_baseline_policies())
-        reporter = PublicationReporter()
-        reporter.save_benchmark_table({n: r.metrics for n, r in results.items()})
+        config = ELIXIRConfig.from_yaml(args.config)
+        config.experiment_type = config.experiment_type or "benchmark"
+        if config.experiment_type in STUDY_DISPATCH:
+            out = STUDY_DISPATCH[config.experiment_type](config)
+        else:
+            out = run_experiment(args.config, train=False)
+        print(f"[ELIXIR] Done: {out.get('output_dir', 'complete')}")
         return
 
-    if args.ablation_only:
-        study = AblationStudy()
-        output = study.run()
-        study.save(output)
-        print(f"Ablation saved: {output}")
-        return
-
-    run_experiment(args.config)
+    out = run_experiment(args.config, train=not args.no_train)
+    print(f"[ELIXIR] Done: {out.get('output_dir', out.get('report', 'complete'))}")
 
 
 if __name__ == "__main__":

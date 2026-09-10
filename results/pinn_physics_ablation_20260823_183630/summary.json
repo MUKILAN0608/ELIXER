@@ -1,0 +1,12 @@
+{
+  "timestamp": "2026-08-23T18:36:28.514879",
+  "physics_informed": {
+    "mae": 0.986094057559967,
+    "rmse": 3.824357509613037,
+    "physics_violation_rate": 0.0,
+    "boundary_violation_rate": 0.0,
+    "n_samples": 2018
+  },
+  "pure_neural_rmse": 12.97352123260498,
+  "delta_rmse": 9.149163722991943
+}

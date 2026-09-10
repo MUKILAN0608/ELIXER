@@ -1,0 +1,20 @@
+# Single-regime quick resource test — moderate constraint (R1)
+seed: 42
+max_steps: 120
+experiment_type: resource
+resource_regime: R1
+benchmark_episodes: 30
+total_timesteps: 0
+safety_enabled: true
+use_transformer: true
+
+hyperparameters:
+  transformer_seq_len: 4
+  transformer_features_dim: 64
+  transformer_layers: 1
+  transformer_nhead: 4
+
+logging:
+  results_dir: results/
+  regimes: [R1]
+  benchmark_checkpoint: models/mortality_focus/checkpoints/adaptive_safe_ppo_250000_steps.zip

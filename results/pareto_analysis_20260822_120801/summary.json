@@ -1,0 +1,100 @@
+{
+  "points": [
+    {
+      "regime": "R0",
+      "resource_pct": 100,
+      "policy": "rule_based",
+      "mortality_rate": 0.7,
+      "survival_time": 77.32,
+      "blood_usage": 70.58
+    },
+    {
+      "regime": "R0",
+      "resource_pct": 100,
+      "policy": "adaptive_safe_ppo",
+      "mortality_rate": 0.76,
+      "survival_time": 80.4,
+      "blood_usage": 113.76
+    },
+    {
+      "regime": "R80",
+      "resource_pct": 80,
+      "policy": "rule_based",
+      "mortality_rate": 0.84,
+      "survival_time": 79.92,
+      "blood_usage": 67.38
+    },
+    {
+      "regime": "R80",
+      "resource_pct": 80,
+      "policy": "adaptive_safe_ppo",
+      "mortality_rate": 1.0,
+      "survival_time": 69.32,
+      "blood_usage": 94.5
+    },
+    {
+      "regime": "R1",
+      "resource_pct": 60,
+      "policy": "rule_based",
+      "mortality_rate": 1.0,
+      "survival_time": 72.22,
+      "blood_usage": 52.56
+    },
+    {
+      "regime": "R1",
+      "resource_pct": 60,
+      "policy": "adaptive_safe_ppo",
+      "mortality_rate": 1.0,
+      "survival_time": 52.66,
+      "blood_usage": 66.94
+    },
+    {
+      "regime": "R40",
+      "resource_pct": 40,
+      "policy": "rule_based",
+      "mortality_rate": 1.0,
+      "survival_time": 57.16,
+      "blood_usage": 36.7
+    },
+    {
+      "regime": "R40",
+      "resource_pct": 40,
+      "policy": "adaptive_safe_ppo",
+      "mortality_rate": 1.0,
+      "survival_time": 43.26,
+      "blood_usage": 49.04
+    },
+    {
+      "regime": "R2",
+      "resource_pct": 30,
+      "policy": "rule_based",
+      "mortality_rate": 1.0,
+      "survival_time": 48.12,
+      "blood_usage": 25.46
+    },
+    {
+      "regime": "R2",
+      "resource_pct": 30,
+      "policy": "adaptive_safe_ppo",
+      "mortality_rate": 1.0,
+      "survival_time": 40.02,
+      "blood_usage": 40.6
+    },
+    {
+      "regime": "R20",
+      "resource_pct": 20,
+      "policy": "rule_based",
+      "mortality_rate": 1.0,
+      "survival_time": 36.32,
+      "blood_usage": 14.94
+    },
+    {
+      "regime": "R20",
+      "resource_pct": 20,
+      "policy": "adaptive_safe_ppo",
+      "mortality_rate": 1.0,
+      "survival_time": 26.24,
+      "blood_usage": 20.52
+    }
+  ]
+}

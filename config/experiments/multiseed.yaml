@@ -1,0 +1,19 @@
+# Multi-seed evaluation — report mean ± std, not best seed
+seed: 42
+max_steps: 120
+experiment_type: multiseed
+benchmark_episodes: 50
+total_timesteps: 0
+safety_enabled: true
+use_transformer: true
+
+seeds: [42, 123, 2026, 3407, 7777]
+
+policies:
+  - random
+  - rule_based
+  - adaptive_safe_ppo
+
+logging:
+  results_dir: results/
+  benchmark_checkpoint: models/mortality_focus/checkpoints/adaptive_safe_ppo_250000_steps.zip

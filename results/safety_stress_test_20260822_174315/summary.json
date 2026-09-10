@@ -1,0 +1,174 @@
+{
+  "R0_full": {
+    "condition": {
+      "name": "R0_full",
+      "resource_regime": "R0",
+      "observation_availability": 1.0
+    },
+    "with_safety": {
+      "mortality_rate": 1.0,
+      "survival_rate": 0.0,
+      "survival_time": 92.4,
+      "mean_bp": 164.44976300369598,
+      "map_recovery": 2.0889952600739194,
+      "shock_recovery": 0.0,
+      "lactate_normalization": 0.95,
+      "blood_usage": 174.7,
+      "fluid_usage": 56450.0,
+      "constraint_violations": 0.0,
+      "total_reward": 443.8363771677017,
+      "organ_damage": 0.5,
+      "episode_length": 92.4,
+      "safety_interventions": 1.0,
+      "resource_blocked_actions": 5.05
+    },
+    "without_safety": {
+      "mortality_rate": 1.0,
+      "survival_rate": 0.0,
+      "survival_time": 92.5,
+      "mean_bp": 164.50891162994307,
+      "map_recovery": 2.090178232598862,
+      "shock_recovery": 0.0,
+      "lactate_normalization": 0.95,
+      "blood_usage": 175.85,
+      "fluid_usage": 56415.0,
+      "constraint_violations": 0.0,
+      "total_reward": 432.5184206008911,
+      "organ_damage": 0.5,
+      "episode_length": 92.5,
+      "safety_interventions": 0.0,
+      "resource_blocked_actions": 4.575
+    },
+    "safety_mortality_delta_pp": 0.0,
+    "safety_reduces_mortality": false
+  },
+  "R0_partial_25": {
+    "condition": {
+      "name": "R0_partial_25",
+      "resource_regime": "R0",
+      "observation_availability": 0.25
+    },
+    "with_safety": {
+      "mortality_rate": 1.0,
+      "survival_rate": 0.0,
+      "survival_time": 96.125,
+      "mean_bp": 109.77684756283838,
+      "map_recovery": 0.9955369512567678,
+      "shock_recovery": 0.0,
+      "lactate_normalization": 0.2375,
+      "blood_usage": 181.6,
+      "fluid_usage": 58740.0,
+      "constraint_violations": 0.0,
+      "total_reward": 518.4970276236534,
+      "organ_damage": 0.5,
+      "episode_length": 96.125,
+      "safety_interventions": 65.175,
+      "resource_blocked_actions": 5.325
+    },
+    "without_safety": {
+      "mortality_rate": 1.0,
+      "survival_rate": 0.0,
+      "survival_time": 94.275,
+      "mean_bp": 109.67239973028367,
+      "map_recovery": 0.993447994605674,
+      "shock_recovery": 0.0,
+      "lactate_normalization": 0.2375,
+      "blood_usage": 177.0,
+      "fluid_usage": 57720.0,
+      "constraint_violations": 0.0,
+      "total_reward": 518.3403098344803,
+      "organ_damage": 0.5,
+      "episode_length": 94.275,
+      "safety_interventions": 0.0,
+      "resource_blocked_actions": 5.775
+    },
+    "safety_mortality_delta_pp": 0.0,
+    "safety_reduces_mortality": false
+  },
+  "R1_partial_50": {
+    "condition": {
+      "name": "R1_partial_50",
+      "resource_regime": "R1",
+      "observation_availability": 0.5
+    },
+    "with_safety": {
+      "mortality_rate": 1.0,
+      "survival_rate": 0.0,
+      "survival_time": 65.875,
+      "mean_bp": 128.22033071673818,
+      "map_recovery": 1.3644066143347637,
+      "shock_recovery": 0.0,
+      "lactate_normalization": 0.42750000000000005,
+      "blood_usage": 116.4,
+      "fluid_usage": 39960.0,
+      "constraint_violations": 0.0,
+      "total_reward": 203.60580673217774,
+      "organ_damage": 0.5,
+      "episode_length": 65.875,
+      "safety_interventions": 32.225,
+      "resource_blocked_actions": 7.675
+    },
+    "without_safety": {
+      "mortality_rate": 1.0,
+      "survival_rate": 0.0,
+      "survival_time": 67.2,
+      "mean_bp": 128.28246435875266,
+      "map_recovery": 1.3656492871750536,
+      "shock_recovery": 0.0,
+      "lactate_normalization": 0.42750000000000005,
+      "blood_usage": 117.6,
+      "fluid_usage": 40920.0,
+      "constraint_violations": 0.0,
+      "total_reward": 257.62584843635557,
+      "organ_damage": 0.5,
+      "episode_length": 67.2,
+      "safety_interventions": 0.0,
+      "resource_blocked_actions": 8.4
+    },
+    "safety_mortality_delta_pp": 0.0,
+    "safety_reduces_mortality": false
+  },
+  "R1_severe_25": {
+    "condition": {
+      "name": "R1_severe_25",
+      "resource_regime": "R1",
+      "observation_availability": 0.25
+    },
+    "with_safety": {
+      "mortality_rate": 1.0,
+      "survival_rate": 0.0,
+      "survival_time": 69.75,
+      "mean_bp": 109.4764755079962,
+      "map_recovery": 0.989529510159924,
+      "shock_recovery": 0.0,
+      "lactate_normalization": 0.2375,
+      "blood_usage": 118.8,
+      "fluid_usage": 42800.0,
+      "constraint_violations": 0.0,
+      "total_reward": 367.6540709614754,
+      "organ_damage": 0.5,
+      "episode_length": 69.75,
+      "safety_interventions": 48.925,
+      "resource_blocked_actions": 10.35
+    },
+    "without_safety": {
+      "mortality_rate": 1.0,
+      "survival_rate": 0.0,
+      "survival_time": 69.05,
+      "mean_bp": 109.49761899247304,
+      "map_recovery": 0.9899523798494607,
+      "shock_recovery": 0.0,
+      "lactate_normalization": 0.2375,
+      "blood_usage": 118.2,
+      "fluid_usage": 42060.0,
+      "constraint_violations": 0.0,
+      "total_reward": 340.54691739082335,
+      "organ_damage": 0.5,
+      "episode_length": 69.05,
+      "safety_interventions": 0.0,
+      "resource_blocked_actions": 9.95
+    },
+    "safety_mortality_delta_pp": 0.0,
+    "safety_reduces_mortality": false
+  }
+}

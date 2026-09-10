@@ -1,0 +1,86 @@
+{
+  "timestamp": "2026-08-23T19:32:03.865313",
+  "results": {
+    "R0_full": {
+      "A_rc_safe_ppo": {
+        "mortality_mean": 0.3333333333333333,
+        "mortality_std": 0.2052640575778754,
+        "n_seeds": 3
+      },
+      "B_learned_dynamics": {
+        "mortality_mean": 0.5533333333333333,
+        "mortality_std": 0.1514375558880073,
+        "n_seeds": 3
+      },
+      "C_pinn_reconstruction": {
+        "mortality_mean": 0.5,
+        "mortality_std": 0.060000000000000026,
+        "n_seeds": 3
+      },
+      "D_pinn_uncertainty": {
+        "mortality_mean": 0.47333333333333333,
+        "mortality_std": 0.0901849950564579,
+        "n_seeds": 3
+      },
+      "E_pinn_shield": {
+        "mortality_mean": 0.4533333333333333,
+        "mortality_std": 0.09018499505645791,
+        "n_seeds": 3
+      }
+    },
+    "R0_partial": {
+      "A_rc_safe_ppo": {
+        "mortality_mean": 0.42,
+        "mortality_std": 0.11135528725660045,
+        "n_seeds": 3
+      },
+      "B_learned_dynamics": {
+        "mortality_mean": 0.39333333333333337,
+        "mortality_std": 0.1527525231651947,
+        "n_seeds": 3
+      },
+      "C_pinn_reconstruction": {
+        "mortality_mean": 0.4000000000000001,
+        "mortality_std": 0.15099668870541502,
+        "n_seeds": 3
+      },
+      "D_pinn_uncertainty": {
+        "mortality_mean": 0.54,
+        "mortality_std": 0.10583005244258364,
+        "n_seeds": 3
+      },
+      "E_pinn_shield": {
+        "mortality_mean": 0.52,
+        "mortality_std": 0.22715633383201098,
+        "n_seeds": 3
+      }
+    },
+    "R1_full": {
+      "A_rc_safe_ppo": {
+        "mortality_mean": 0.35333333333333333,
+        "mortality_std": 0.12220201853215575,
+        "n_seeds": 3
+      },
+      "B_learned_dynamics": {
+        "mortality_mean": 0.5266666666666667,
+        "mortality_std": 0.09018499505645788,
+        "n_seeds": 3
+      },
+      "C_pinn_reconstruction": {
+        "mortality_mean": 0.45333333333333337,
+        "mortality_std": 0.24440403706431146,
+        "n_seeds": 3
+      },
+      "D_pinn_uncertainty": {
+        "mortality_mean": 0.6133333333333334,
+        "mortality_std": 0.07571877794400361,
+        "n_seeds": 3
+      },
+      "E_pinn_shield": {
+        "mortality_mean": 0.5,
+        "mortality_std": 0.1562049935181331,
+        "n_seeds": 3
+      }
+    }
+  }
+}

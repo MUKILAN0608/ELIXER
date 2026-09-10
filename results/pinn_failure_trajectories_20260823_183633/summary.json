@@ -1,0 +1,9 @@
+{
+  "path": "C:\\ELIXER\\ELIXER\\results\\pinn\\failure_trajectories.json",
+  "categories": [
+    "successful",
+    "resource_failure",
+    "partial_obs_failure",
+    "distribution_shift"
+  ]
+}

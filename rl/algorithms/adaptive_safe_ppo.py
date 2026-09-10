@@ -81,6 +81,10 @@ class AdaptiveSafePPO:
     quantum_n_qubits: int = 4
     quantum_layers: int = 3
     symbolic_dim: int = 32
+    resource_curriculum: Optional[str] = None
+    resource_regimes: Optional[List[str]] = None
+    reward_mode: str = "full"
+    training_seed: Optional[int] = None
     lagrange_multiplier: float = 0.1
     risk_penalty_weight: float = 1.0
     death_penalty: float = -100.0
@@ -103,6 +107,10 @@ class AdaptiveSafePPO:
                 transformer_seq_len=self.transformer_seq_len,
                 death_penalty=self.death_penalty,
                 survival_bonus=self.survival_bonus,
+                resource_curriculum=self.resource_curriculum,
+                resource_regimes=self.resource_regimes,
+                reward_mode=self.reward_mode,
+                seed=self.training_seed,
             )
             self._raw_env = self.env
 
@@ -261,9 +269,53 @@ class SafeTraumaEnv(gym.Env):
         transformer_seq_len: int = 8,
         death_penalty: float = -100.0,
         survival_bonus: float = 50.0,
+        resource_constraints: Optional[dict] = None,
+        resource_curriculum: Optional[str] = None,
+        resource_regimes: Optional[list] = None,
+        coupled_curriculum: Optional[str] = None,
+        reward_mode: str = "full",
+        seed: Optional[int] = None,
+        resource_reward_shaping: bool = False,
+        resource_reward_weight: float = 0.15,
     ):
         from env.trauma_env import TraumaEnv
-        base_env = TraumaEnv(max_steps=max_steps)
+        from env.resource_curriculum import regime_to_constraints, sample_resource_regime
+        from env.coupled_curriculum import sample_coupled_constraints
+
+        self._resource_curriculum = resource_curriculum
+        self._resource_regimes = resource_regimes
+        self._coupled_curriculum = coupled_curriculum
+        self._base_resource_constraints = resource_constraints
+        self._seed = seed
+        self._episode_count = 0
+
+        init_constraints = resource_constraints
+        init_obs_constraints = None
+        if coupled_curriculum:
+            coupled = sample_coupled_constraints(coupled_curriculum, seed=seed)
+            init_constraints = coupled.resource_constraints
+            init_obs_constraints = coupled.observation_constraints
+        elif resource_curriculum:
+            regime = sample_resource_regime(
+                resource_curriculum,
+                seed=seed,
+                regimes=resource_regimes,
+            )
+            init_constraints = regime_to_constraints(regime)
+
+        base_env = TraumaEnv(
+            max_steps=max_steps,
+            seed=seed,
+            resource_constraints=init_constraints,
+            observation_constraints=init_obs_constraints,
+            reward_mode=reward_mode,
+        )
+        self._base_env_template_kwargs = {
+            "max_steps": max_steps,
+            "reward_mode": reward_mode,
+        }
+        self._regime_to_constraints = regime_to_constraints
+        self._sample_regime = sample_resource_regime
         self.history_wrapper = None
 
         if use_transformer:
@@ -278,6 +330,8 @@ class SafeTraumaEnv(gym.Env):
         self.integrate_safety = integrate_safety_in_reward
         self.death_penalty = death_penalty
         self.survival_bonus = survival_bonus
+        self.resource_reward_shaping = resource_reward_shaping
+        self.resource_reward_weight = resource_reward_weight
 
         self.observation_space = self._env.observation_space
         self.action_space = self._env.action_space
@@ -287,6 +341,48 @@ class SafeTraumaEnv(gym.Env):
 
     def reset(self, **kwargs):
         self.safety.reset()
+        if self._coupled_curriculum:
+            self._episode_count += 1
+            seed = kwargs.get("seed", self._seed)
+            ep_seed = None if seed is None else int(seed) + self._episode_count
+            from env.coupled_curriculum import sample_coupled_constraints
+            from env.trauma_env import TraumaEnv
+
+            coupled = sample_coupled_constraints(self._coupled_curriculum, seed=ep_seed)
+            new_base = TraumaEnv(
+                **self._base_env_template_kwargs,
+                seed=ep_seed,
+                resource_constraints=coupled.resource_constraints,
+                observation_constraints=coupled.observation_constraints,
+            )
+            if self.history_wrapper is not None:
+                self.history_wrapper.env = new_base
+                self._env = self.history_wrapper
+            else:
+                self._env = new_base
+            self.patient = new_base.patient
+        elif self._resource_curriculum:
+            self._episode_count += 1
+            seed = kwargs.get("seed", self._seed)
+            ep_seed = None if seed is None else int(seed) + self._episode_count
+            regime = self._sample_regime(
+                self._resource_curriculum,
+                seed=ep_seed,
+                regimes=self._resource_regimes,
+            )
+            constraints = self._regime_to_constraints(regime)
+            from env.trauma_env import TraumaEnv
+            new_base = TraumaEnv(
+                **self._base_env_template_kwargs,
+                seed=ep_seed,
+                resource_constraints=constraints,
+            )
+            if self.history_wrapper is not None:
+                self.history_wrapper.env = new_base
+                self._env = self.history_wrapper
+            else:
+                self._env = new_base
+            self.patient = new_base.patient
         return self._env.reset(**kwargs)
 
     def step(self, action):
@@ -305,6 +401,15 @@ class SafeTraumaEnv(gym.Env):
 
         if self.integrate_safety:
             reward += self.risk_penalty_weight * safety_info.get("penalty", 0.0)
+
+        if self.resource_reward_shaping:
+            blood_budget = max(float(info.get("blood_budget", 1.0)), 1.0)
+            fluid_budget = max(float(info.get("fluid_budget", 1.0)), 1.0)
+            blood_rem = float(info.get("blood_remaining", blood_budget)) / blood_budget
+            fluid_rem = float(info.get("fluid_remaining", fluid_budget)) / fluid_budget
+            scarcity = 1.0 - min(blood_rem, fluid_rem)
+            usage = float(info.get("blood_usage_step", 0)) + float(info.get("fluid_usage_step", 0)) / 1000.0
+            reward -= self.resource_reward_weight * scarcity * usage
 
         if terminated:
             reward += self.death_penalty

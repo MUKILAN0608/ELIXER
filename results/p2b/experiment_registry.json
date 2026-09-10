@@ -1,0 +1,231 @@
+[
+  {
+    "experiment": "p2b_baseline",
+    "seed": 42,
+    "timestamp": "2026-08-24T19:42:15.958869",
+    "variants": [
+      "B",
+      "C",
+      "D"
+    ]
+  },
+  {
+    "experiment": "p2b_baseline",
+    "seed": 42,
+    "timestamp": "2026-08-24T19:51:48.868866",
+    "variants": [
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H"
+    ]
+  },
+  {
+    "experiment": "p2b_multistep",
+    "seed": 42,
+    "timestamp": "2026-08-24T19:52:58.416632"
+  },
+  {
+    "experiment": "p2b_ablation",
+    "seed": 42,
+    "timestamp": "2026-08-24T19:52:59.690315"
+  },
+  {
+    "experiment": "p2b_distribution_shift",
+    "seed": 42,
+    "timestamp": "2026-08-24T19:59:13.338802"
+  },
+  {
+    "experiment": "p2b_data_efficiency",
+    "seed": 42,
+    "timestamp": "2026-08-24T20:04:56.123796"
+  },
+  {
+    "experiment": "p2b_partial_observation",
+    "seeds": [
+      42,
+      123,
+      2026,
+      3407,
+      7777
+    ],
+    "timestamp": "2026-08-24T20:32:48.276649"
+  },
+  {
+    "experiment": "p2b_partial_observation",
+    "seeds": [
+      42,
+      123,
+      2026,
+      3407,
+      7777
+    ],
+    "timestamp": "2026-08-24T20:41:59.231034"
+  },
+  {
+    "experiment": "p2b_resource_robustness",
+    "seeds": [
+      42,
+      123,
+      2026,
+      3407,
+      7777
+    ],
+    "timestamp": "2026-08-24T20:56:36.022266"
+  },
+  {
+    "experiment": "p2b_scd_analysis",
+    "variant": "G",
+    "seed": 42,
+    "timestamp": "2026-08-24T20:56:42.062273"
+  },
+  {
+    "experiment": "p2b_baseline",
+    "seed": 42,
+    "timestamp": "2026-08-24T21:23:33.834975",
+    "variants": [
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H"
+    ]
+  },
+  {
+    "experiment": "p2b_multistep",
+    "seed": 42,
+    "timestamp": "2026-08-24T21:24:11.371984"
+  },
+  {
+    "experiment": "p2b_ablation",
+    "seed": 42,
+    "timestamp": "2026-08-24T21:24:11.946854"
+  },
+  {
+    "experiment": "p2b_distribution_shift",
+    "seed": 42,
+    "timestamp": "2026-08-24T21:26:19.688600"
+  },
+  {
+    "experiment": "p2b_data_efficiency",
+    "seed": 42,
+    "timestamp": "2026-08-24T21:29:33.806508"
+  },
+  {
+    "experiment": "p2b_partial_observation",
+    "seeds": [
+      42,
+      123,
+      2026,
+      3407,
+      7777
+    ],
+    "timestamp": "2026-08-24T22:06:31.445207"
+  },
+  {
+    "experiment": "p2b_resource_robustness",
+    "seeds": [
+      42,
+      123,
+      2026,
+      3407,
+      7777
+    ],
+    "timestamp": "2026-08-25T09:50:44.873175"
+  },
+  {
+    "experiment": "p2b_scd_analysis",
+    "variant": "G",
+    "seed": 42,
+    "timestamp": "2026-08-25T09:50:55.432606"
+  },
+  {
+    "experiment": "p2b_baseline",
+    "seed": 42,
+    "timestamp": "2026-08-25T11:06:31.570826",
+    "variants": [
+      "B",
+      "C",
+      "D",
+      "E",
+      "F",
+      "G",
+      "H"
+    ]
+  },
+  {
+    "experiment": "p2b_multistep",
+    "seed": 42,
+    "timestamp": "2026-08-25T11:07:07.354639"
+  },
+  {
+    "experiment": "p2b_ablation",
+    "seed": 42,
+    "timestamp": "2026-08-25T11:07:07.973504"
+  },
+  {
+    "experiment": "p2b_distribution_shift",
+    "seed": 42,
+    "timestamp": "2026-08-25T11:09:39.066994"
+  },
+  {
+    "experiment": "p2b_data_efficiency",
+    "seed": 42,
+    "timestamp": "2026-08-25T11:13:04.174265"
+  },
+  {
+    "experiment": "p2b_partial_observation",
+    "seeds": [
+      42,
+      123,
+      2026,
+      3407,
+      7777
+    ],
+    "timestamp": "2026-08-25T13:14:28.346105"
+  },
+  {
+    "experiment": "p2b_resource_robustness",
+    "seeds": [
+      42,
+      123,
+      2026,
+      3407,
+      7777
+    ],
+    "timestamp": "2026-08-25T13:33:32.725346"
+  },
+  {
+    "experiment": "p2b_scd_analysis",
+    "variant": "G",
+    "seed": 42,
+    "timestamp": "2026-08-25T13:33:44.327735"
+  },
+  {
+    "experiment": "p2b_partial_observation",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "timestamp": "2026-08-26T11:29:46.574931"
+  },
+  {
+    "experiment": "p2b_resource_robustness",
+    "seeds": [
+      42,
+      43,
+      44,
+      45,
+      46
+    ],
+    "timestamp": "2026-08-26T11:35:01.862515"
+  }
+]

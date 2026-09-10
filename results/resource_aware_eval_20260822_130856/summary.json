@@ -1,0 +1,124 @@
+{
+  "model_a_full_resource": {
+    "R0": {
+      "adaptive_safe_ppo": {
+        "mortality_rate": 0.86,
+        "survival_rate": 0.14,
+        "survival_time": 71.06,
+        "mean_bp": 149.01860175464347,
+        "map_recovery": 1.7803720350928693,
+        "shock_recovery": 1.0836128675598402,
+        "lactate_normalization": 0.8244830331802371,
+        "blood_usage": 99.62,
+        "fluid_usage": 33654.0,
+        "constraint_violations": 0.0,
+        "total_reward": -675.0862736797333,
+        "organ_damage": 0.34586939621344415,
+        "episode_length": 71.06,
+        "safety_interventions": 21.64,
+        "resource_blocked_actions": 0.42
+      }
+    },
+    "R1": {
+      "adaptive_safe_ppo": {
+        "mortality_rate": 1.0,
+        "survival_rate": 0.0,
+        "survival_time": 45.54,
+        "mean_bp": 138.32012803930616,
+        "map_recovery": 1.5664025607861232,
+        "shock_recovery": 0.9454340864158294,
+        "lactate_normalization": 0.7650963931083679,
+        "blood_usage": 58.34,
+        "fluid_usage": 21410.0,
+        "constraint_violations": 0.0,
+        "total_reward": -287.84558208465575,
+        "organ_damage": 0.41632914032873175,
+        "episode_length": 45.54,
+        "safety_interventions": 8.3,
+        "resource_blocked_actions": 3.28
+      }
+    },
+    "R2": {
+      "adaptive_safe_ppo": {
+        "mortality_rate": 1.0,
+        "survival_rate": 0.0,
+        "survival_time": 30.78,
+        "mean_bp": 136.4265418097954,
+        "map_recovery": 1.5285308361959085,
+        "shock_recovery": 0.9469035685599492,
+        "lactate_normalization": 0.704394884109497,
+        "blood_usage": 30.32,
+        "fluid_usage": 13224.0,
+        "constraint_violations": 0.0,
+        "total_reward": -348.5871714258194,
+        "organ_damage": 0.43941981700799365,
+        "episode_length": 30.78,
+        "safety_interventions": 5.56,
+        "resource_blocked_actions": 4.1
+      }
+    }
+  },
+  "model_b_mixed_resource": {
+    "R0": {
+      "adaptive_safe_ppo": {
+        "mortality_rate": 0.52,
+        "survival_rate": 0.48,
+        "survival_time": 98.38,
+        "mean_bp": 164.13620423334478,
+        "map_recovery": 2.082724084666896,
+        "shock_recovery": 1.2418996616252889,
+        "lactate_normalization": 0.9500000000000002,
+        "blood_usage": 167.44,
+        "fluid_usage": 47170.0,
+        "constraint_violations": 0.0,
+        "total_reward": 386.40904049873353,
+        "organ_damage": 0.10727840962046654,
+        "episode_length": 98.38,
+        "safety_interventions": 2.34,
+        "resource_blocked_actions": 0.0
+      }
+    },
+    "R1": {
+      "adaptive_safe_ppo": {
+        "mortality_rate": 1.0,
+        "survival_rate": 0.0,
+        "survival_time": 71.86,
+        "mean_bp": 162.15681582733035,
+        "map_recovery": 2.0431363165466068,
+        "shock_recovery": 1.219937539613762,
+        "lactate_normalization": 0.9500000000000002,
+        "blood_usage": 109.68,
+        "fluid_usage": 31452.0,
+        "constraint_violations": 0.0,
+        "total_reward": 203.56067351341247,
+        "organ_damage": 0.12533966942985456,
+        "episode_length": 71.86,
+        "safety_interventions": 2.46,
+        "resource_blocked_actions": 4.0
+      }
+    },
+    "R2": {
+      "adaptive_safe_ppo": {
+        "mortality_rate": 1.0,
+        "survival_rate": 0.0,
+        "survival_time": 45.64,
+        "mean_bp": 156.03933429403412,
+        "map_recovery": 1.9207866858806815,
+        "shock_recovery": 1.1566620894940245,
+        "lactate_normalization": 0.9002259968519212,
+        "blood_usage": 46.86,
+        "fluid_usage": 14916.0,
+        "constraint_violations": 0.0,
+        "total_reward": 60.6180405664444,
+        "organ_damage": 0.17748779302719406,
+        "episode_length": 45.64,
+        "safety_interventions": 2.46,
+        "resource_blocked_actions": 7.12
+      }
+    }
+  },
+  "model_c_severe_resource": {
+    "skipped": true,
+    "reason": "checkpoint not found: models/resource_aware_severe/adaptive_safe_ppo.zip"
+  }
+}

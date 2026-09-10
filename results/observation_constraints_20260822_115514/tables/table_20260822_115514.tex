@@ -1,0 +1,13 @@
+\begin{table}[htbp]
+\centering
+\caption{Benchmark comparison across policies}
+\label{tab:observation_constraints}
+\begin{tabular}{lrrrrrrrrrrrrrrr}
+\toprule
+Policy & mortality\_rate & survival\_rate & survival\_time & mean\_bp & map\_recovery & shock\_recovery & lactate\_normalization & blood\_usage & fluid\_usage & constraint\_violations & total\_reward & organ\_damage & episode\_length & safety\_interventions & resource\_blocked\_actions \\
+\midrule
+ppo & 0.840 & 0.160 & 73.480 & 157.878 & 1.958 & 0.000 & 0.879 & 76.980 & 34958.000 & 39.220 & -769.862 & 0.500 & 73.480 & 54.160 & 0.000 \\
+adaptive\_safe\_ppo & 0.860 & 0.140 & 61.780 & 153.666 & 1.873 & 0.000 & 0.851 & 64.320 & 36512.000 & 6.800 & -1417.313 & 0.500 & 61.780 & 17.940 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

@@ -1,0 +1,18 @@
+{
+  "timestamp": "2026-08-23T18:36:20.822388",
+  "pinn_one_step": {
+    "mae": 0.9822791218757629,
+    "rmse": 3.954885244369507,
+    "physics_violation_rate": 0.0,
+    "boundary_violation_rate": 0.0,
+    "n_samples": 1162
+  },
+  "pure_neural_rmse": 72.22524893174099,
+  "rollout": {
+    "horizon": 10,
+    "rollout_drift": 334.0727844238281,
+    "final_rmse": 5.762484721331087,
+    "boundary_violation_rate": 0.0
+  },
+  "acceptance": true
+}

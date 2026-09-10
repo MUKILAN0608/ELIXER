@@ -1,0 +1,111 @@
+{
+  "protocol": "R0 full observation, 5 seeds (spec 18)",
+  "canonical_rc_safe_ppo": 0.416,
+  "base_policy_note": "downstream base = clinical heuristic; no RC-Safe-PPO checkpoint in env",
+  "seeds": [
+    42,
+    123,
+    2026,
+    3407,
+    7777
+  ],
+  "variants": {
+    "A": {
+      "mortality": {
+        "mean": 0.43599999999999994,
+        "sd": 0.1856879102149626,
+        "ci_low": 0.2732373703825106,
+        "ci_high": 0.5987626296174893,
+        "n_seeds": 5
+      },
+      "raw_mortality": [
+        0.58,
+        0.12,
+        0.44,
+        0.48,
+        0.56
+      ]
+    },
+    "C": {
+      "mortality": {
+        "mean": 0.44000000000000006,
+        "sd": 0.15937377450509227,
+        "ci_low": 0.30030272729934926,
+        "ci_high": 0.5796972727006509,
+        "n_seeds": 5
+      },
+      "raw_mortality": [
+        0.56,
+        0.2,
+        0.36,
+        0.58,
+        0.5
+      ],
+      "vs_A_fisher": {
+        "odds_ratio": 0.9838813668600903,
+        "p_value": 1.0
+      },
+      "vs_A_paired_seed": {
+        "t_stat": -0.10943513103291666,
+        "p_value": 0.9181277913183603,
+        "mean_diff": -0.0040000000000000036,
+        "wilcoxon_p": 0.875
+      },
+      "vs_A_cohens_d": -0.023117139477205676
+    },
+    "D": {
+      "mortality": {
+        "mean": 0.44400000000000006,
+        "sd": 0.21881499034572563,
+        "ci_low": 0.252200204379671,
+        "ci_high": 0.6357997956203292,
+        "n_seeds": 5
+      },
+      "raw_mortality": [
+        0.54,
+        0.18,
+        0.24,
+        0.6,
+        0.66
+      ],
+      "vs_A_fisher": {
+        "odds_ratio": 0.9680531595425212,
+        "p_value": 0.9282254335570802
+      },
+      "vs_A_paired_seed": {
+        "t_stat": -0.13592553320611708,
+        "p_value": 0.8984463511243774,
+        "mean_diff": -0.008000000000000007,
+        "wilcoxon_p": 0.8125
+      },
+      "vs_A_cohens_d": -0.03942274091453088
+    },
+    "G": {
+      "mortality": {
+        "mean": 0.38,
+        "sd": 0.15811388300841897,
+        "ci_low": 0.2414070708874367,
+        "ci_high": 0.5185929291125633,
+        "n_seeds": 5
+      },
+      "raw_mortality": [
+        0.62,
+        0.18,
+        0.34,
+        0.36,
+        0.4
+      ],
+      "vs_A_fisher": {
+        "odds_ratio": 1.2612915266890632,
+        "p_value": 0.236793528173273
+      },
+      "vs_A_paired_seed": {
+        "t_stat": 1.2597795578643727,
+        "p_value": 0.27624097799352,
+        "mean_diff": 0.055999999999999994,
+        "wilcoxon_p": 0.3125
+      },
+      "vs_A_cohens_d": 0.324726360411241
+    }
+  }
+}

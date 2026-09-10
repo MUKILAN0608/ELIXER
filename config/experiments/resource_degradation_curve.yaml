@@ -1,0 +1,12 @@
+# Resource degradation curve — 100% to 30%
+seed: 42
+max_steps: 120
+experiment_type: resource_degradation_curve
+benchmark_episodes: 40
+total_timesteps: 0
+safety_enabled: true
+
+seeds: [42, 123, 2026, 3407, 7777]
+
+logging:
+  results_dir: results/

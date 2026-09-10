@@ -1,0 +1,12 @@
+# Trajectory-level failure analysis
+seed: 42
+max_steps: 120
+experiment_type: trajectory_failure_analysis
+benchmark_episodes: 1
+total_timesteps: 0
+safety_enabled: true
+use_transformer: true
+
+logging:
+  results_dir: results/
+  benchmark_checkpoint: models/resource_aware_mixed/adaptive_safe_ppo.zip

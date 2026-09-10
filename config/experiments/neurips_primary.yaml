@@ -1,0 +1,33 @@
+# NeurIPS / GlobalSouthAI primary benchmark
+# Resource + partial observability stress test (Global South setting)
+seed: 42
+max_steps: 120
+experiment_type: neurips_primary
+benchmark_episodes: 50
+total_timesteps: 0
+safety_enabled: true
+use_transformer: true
+
+seeds: [42, 123, 2026, 3407, 7777]
+
+policies:
+  - rule_based
+  - belief_heuristic
+
+logging:
+  results_dir: results/
+  model_a_checkpoint: models/mortality_focus/checkpoints/adaptive_safe_ppo_250000_steps.zip
+  rc_safe_ppo_checkpoint: models/resource_aware_mixed/adaptive_safe_ppo.zip
+  conditions:
+    - name: R0_full
+      regime: R0
+      availability: 1.0
+    - name: R1_full
+      regime: R1
+      availability: 1.0
+    - name: R0_partial
+      regime: R0
+      availability: 0.5
+    - name: R1_partial
+      regime: R1
+      availability: 0.5

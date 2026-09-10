@@ -1,0 +1,4 @@
+variant,nominal_rmse,shifted_rmse,abs_degradation,rel_degradation_pct
+B,2.906,3.215,0.310,10.7
+D,3.082,3.381,0.300,9.7
+G,3.071,3.335,0.264,8.6

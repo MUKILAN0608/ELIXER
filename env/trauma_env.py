@@ -14,6 +14,14 @@ from gymnasium.vector import SyncVectorEnv
 import numpy as np
 
 from config.settings import MAX_TIME
+from env.constraints import (
+    ObservationConstraintConfig,
+    ObservationMaskManager,
+    ResourceBudgetManager,
+    ResourceConstraintConfig,
+    ACTION_BLOOD_COST,
+    ACTION_FLUID_COST,
+)
 from simulator.digital_twin import TraumaDigitalTwin
 from rl.reward import compute_reward
 from safety.hierarchical import HierarchicalSafetyController
@@ -31,25 +39,36 @@ class TraumaEnv(gym.Env):
         seed: Optional[int] = None,
         scenario: Optional[str] = None,
         severity: Optional[str] = None,
+        phenotype_preset: Optional[str] = None,
         use_safety: bool = False,
         use_hierarchical_safety: bool = True,
         integrate_safety_reward: bool = True,
+        resource_constraints: Optional[ResourceConstraintConfig | dict] = None,
+        observation_constraints: Optional[ObservationConstraintConfig | dict] = None,
+        reward_mode: str = "full",
     ):
 
         super().__init__()
 
+        if isinstance(resource_constraints, dict):
+            resource_constraints = ResourceConstraintConfig.from_dict(resource_constraints)
+        if isinstance(observation_constraints, dict):
+            observation_constraints = ObservationConstraintConfig.from_dict(observation_constraints)
+
         self.patient = TraumaDigitalTwin(
             seed=seed, scenario=scenario, severity=severity,
+            phenotype_preset=phenotype_preset,
         )
         self.max_steps = max_steps
         self.current_step = 0
         self.use_safety = use_safety
         self.integrate_safety_reward = integrate_safety_reward
+        self._episode_seed = seed
+        self.reward_mode = reward_mode
 
-        if use_hierarchical_safety:
-            self.safety = HierarchicalSafetyController()
-        else:
-            self.safety = RiskController()
+        self.resource_manager = ResourceBudgetManager(
+            resource_constraints or ResourceConstraintConfig()
+        )
 
         self.observation_space = spaces.Box(
             low=np.array([
@@ -64,29 +83,50 @@ class TraumaEnv(gym.Env):
             ], dtype=np.float32),
             dtype=np.float32
         )
-
         self.action_space = spaces.Discrete(6)
+
+        self.observation_manager = ObservationMaskManager(
+            observation_constraints or ObservationConstraintConfig(),
+            obs_dim=12,
+            obs_low=self.observation_space.low.astype(np.float32),
+            obs_high=self.observation_space.high.astype(np.float32),
+        )
+
+        if use_hierarchical_safety:
+            self.safety = HierarchicalSafetyController()
+        else:
+            self.safety = RiskController()
 
     def reset(self, seed=None, options=None):
 
         super().reset(seed=seed)
 
         self.current_step = 0
+        if seed is not None:
+            self._episode_seed = seed
+        self.resource_manager.reset()
+        self.observation_manager.reset(seed=self._episode_seed)
+
         if hasattr(self.safety, "reset"):
             self.safety.reset()
         elif hasattr(self.safety, "previous_action"):
             self.safety.previous_action = None
 
         state = self.patient.reset()
+        obs, obs_info = self.observation_manager.process(state)
 
-        return state.astype(np.float32), {
+        return obs.astype(np.float32), {
             "phenotype": self.patient.get_phenotype(),
+            **obs_info,
         }
 
     def step(self, action):
 
         self.current_step += 1
         original_action = int(action)
+        resource_info: dict = {"resource_blocked": False, "resource_downgraded": False}
+
+        action, resource_info = self.resource_manager.apply(original_action)
         safety_info = {"penalty": 0.0, "interventions": []}
 
         if self.use_safety:
@@ -100,6 +140,7 @@ class TraumaEnv(gym.Env):
                 )
 
         state, terminated = self.patient.step(action)
+        self.resource_manager.record(int(action))
 
         reward, survival_dist = compute_reward(
             state,
@@ -107,6 +148,7 @@ class TraumaEnv(gym.Env):
             step=self.current_step,
             max_steps=self.max_steps,
             patient_params=self.patient.params,
+            mode=self.reward_mode,
         )
 
         if self.use_safety and self.integrate_safety_reward:
@@ -116,6 +158,8 @@ class TraumaEnv(gym.Env):
                 reward += risk_penalty
 
         truncated = self.current_step >= self.max_steps
+        obs, obs_info = self.observation_manager.process(state)
+        resource_summary = self.resource_manager.summary()
 
         info = {
             "bp": float(state[0]),
@@ -132,11 +176,17 @@ class TraumaEnv(gym.Env):
             "constraint_violation": int(action) != original_action,
             "original_action": original_action,
             "safe_action": int(action),
+            "executed_action": int(action),
+            "blood_usage_step": float(ACTION_BLOOD_COST[int(action)]),
+            "fluid_usage_step": float(ACTION_FLUID_COST[int(action)]),
             "extended_state": self.patient.get_extended_state(),
+            **resource_info,
+            **resource_summary,
+            **obs_info,
         }
 
         return (
-            state.astype(np.float32),
+            obs.astype(np.float32),
             float(reward),
             terminated,
             truncated,

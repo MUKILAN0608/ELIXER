@@ -1,0 +1,6 @@
+variant,mortality_mean,mortality_std,n_seeds
+A_rc_safe_ppo,0.368,0.14601369798755184,5
+B_learned_dynamics,0.492,0.12049896265113653,5
+C_pinn_reconstruction,0.42800000000000005,0.16828547174370104,5
+D_pinn_uncertainty,0.596,0.10899541274750969,5
+E_pinn_shield,0.56,0.0374165738677394,5

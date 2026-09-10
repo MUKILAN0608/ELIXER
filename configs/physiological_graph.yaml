@@ -1,0 +1,60 @@
+# ELIXIR-P2B Physiological Graph
+# Nodes = physiological variables actually present in TraumaDigitalTwin.get_state()
+# 12-dim state order:
+#   0 bp, 1 hr, 2 spo2, 3 lactate, 4 blood_loss, 5 gcs, 6 urine_output,
+#   7 organ_stress, 8 reserve, 9 microcirculation, 10 shock_index, 11 mortality_risk
+#
+# Edges encode dependencies supported by the simulator physiology engine
+# (simulator/engine.py, simulator/physiology.py). No invented pathways.
+
+version: "1.0.0"
+state_dim: 12
+
+# Node groups: clinically meaningful systems mapped to real state indices
+nodes:
+  cardiovascular:
+    variables: [bp, hr, shock_index]
+    indices: [0, 1, 10]
+  respiratory:
+    variables: [spo2]
+    indices: [2]
+  blood_oxygen_transport:
+    variables: [blood_loss, microcirculation]
+    indices: [4, 9]
+  metabolic:
+    variables: [lactate]
+    indices: [3]
+  renal:
+    variables: [urine_output]
+    indices: [6]
+  neurological:
+    variables: [gcs]
+    indices: [5]
+  reserve:
+    variables: [reserve]
+    indices: [8]
+  organ:
+    variables: [organ_stress]
+    indices: [7]
+  survival:
+    variables: [mortality_risk]
+    indices: [11]
+
+# Directed edges (source -> target). Justification column documents provenance.
+# hemorrhage -> blood volume -> cardiac output -> BP -> O2 delivery -> metabolic stress -> survival
+edges:
+  - [blood_oxygen_transport, cardiovascular]   # blood loss reduces perfusion pressure
+  - [cardiovascular, respiratory]              # perfusion affects oxygenation delivery
+  - [cardiovascular, renal]                    # MAP drives urine output
+  - [respiratory, metabolic]                   # hypoxia raises lactate
+  - [blood_oxygen_transport, metabolic]        # microcirculation drives anaerobic metabolism
+  - [metabolic, organ]                         # lactate/acidosis drives organ stress
+  - [cardiovascular, organ]                    # sustained hypotension -> organ damage
+  - [reserve, survival]                        # physiological reserve buffers mortality
+  - [organ, survival]                          # organ stress increases mortality risk
+  - [neurological, survival]                   # low GCS increases mortality risk
+  - [metabolic, survival]                      # lactate is a mortality predictor
+
+# Whether edges are treated as bidirectional message passing (GNN adds reverse edges)
+add_reverse_edges: true
+add_self_loops: true

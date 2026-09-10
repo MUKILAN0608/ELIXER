@@ -48,6 +48,7 @@ def compute_reward(
     step=None,
     max_steps=120,
     patient_params=None,
+    mode: str = "full",
 ):
     """
     State format (12D):
@@ -188,6 +189,17 @@ def compute_reward(
         intervention_penalty
     )
 
+    if mode == "survival_only":
+        reward = mortality_penalty + extreme_risk_penalty + survival_bonus
+        if step is not None and max_steps is not None:
+            reward += (step / max_steps) * 2.0
+    elif mode == "sparse":
+        reward = mortality_penalty + extreme_risk_penalty
+        if mortality < 0.2:
+            reward += 10.0
+    elif mode == "no_shaping":
+        reward = mortality_penalty + extreme_risk_penalty + safety_penalty
+
     reward = np.clip(reward, -75, 75)
 
     # =====================================================
@@ -196,3 +208,48 @@ def compute_reward(
     support, survival_dist = survival_distribution_targets(mortality)
 
     return float(reward), survival_dist
+
+
+def compute_reward_decomposition(
+    state,
+    action=None,
+    step=None,
+    max_steps=120,
+    patient_params=None,
+) -> dict:
+    """Return per-component reward breakdown for ablation analysis."""
+    _, _ = compute_reward(
+        state, action=action, step=step, max_steps=max_steps,
+        patient_params=patient_params, mode="full",
+    )
+    bp, hr, spo2, lactate, blood_loss, gcs, urine, \
+        organ_stress, reserve, micro, shock, mortality = state
+
+    hemo_weight, oxygen_weight, organ_weight, risk_weight = 2.5, 2.0, 4.0, 22.0
+    if patient_params:
+        age = patient_params.get("age", 50)
+        trauma = patient_params.get("trauma_severity", 0.5)
+        if age > 65:
+            risk_weight *= 1.5
+            organ_weight *= 1.3
+        if trauma > 0.8:
+            hemo_weight *= 1.4
+            organ_weight *= 1.4
+
+    components = {
+        "hemodynamic": hemo_weight * (gaussian_score(bp, 110, 15) + gaussian_score(hr, 80, 20)),
+        "oxygenation": oxygen_weight * gaussian_score(spo2, 95, 5) + 1.5 * micro,
+        "metabolic": -0.7 * lactate - 3.0 * shock,
+        "organ": -organ_weight * organ_stress + 2.5 * reserve + 0.5 * (gcs / 15) + 0.01 * urine,
+        "bleeding": -0.4 * blood_loss,
+        "mortality_risk": -risk_weight * mortality + cvar_penalty(mortality),
+        "survival_shaping": 0.0,
+    }
+    if mortality < 0.3:
+        components["survival_shaping"] += 5.0
+    if mortality < 0.15:
+        components["survival_shaping"] += 5.0
+    if step is not None and max_steps is not None:
+        components["survival_shaping"] += (step / max_steps) * 4.0
+    components["total"] = float(sum(components.values()))
+    return components

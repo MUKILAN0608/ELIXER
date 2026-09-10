@@ -1,0 +1,16 @@
+experiment_type: elixir_pinn_pipeline
+seed: 42
+max_steps: 120
+benchmark_episodes: 50
+resource_regime: R0
+observation_availability: 1.0
+seeds: [42, 123, 2026, 3407, 7777]
+logging:
+  rc_checkpoint: models/resource_aware_mixed/adaptive_safe_ppo.zip
+  pinn_checkpoint: models/pinn/elixir_pinn_residual.pt
+  robustness_config: config/elixir_pinn/pinn_robustness.yaml
+hyperparameters:
+  pinn_epochs: 80
+  pinn_episodes: 80
+  pinn_lr: 0.001
+  pinn_batch_size: 64

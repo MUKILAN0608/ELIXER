@@ -1,0 +1,13 @@
+\begin{table}[htbp]
+\centering
+\caption{Benchmark comparison across policies}
+\label{tab:observation_delay}
+\begin{tabular}{lrrrrrrrrrrrrrrr}
+\toprule
+Policy & mortality\_rate & survival\_rate & survival\_time & mean\_bp & map\_recovery & shock\_recovery & lactate\_normalization & blood\_usage & fluid\_usage & constraint\_violations & total\_reward & organ\_damage & episode\_length & safety\_interventions & resource\_blocked\_actions \\
+\midrule
+rule\_based & 0.820 & 0.180 & 82.980 & 148.176 & 1.764 & 0.000 & 0.885 & 72.180 & 31880.000 & 12.460 & -1500.247 & 0.500 & 82.980 & 16.600 & 0.000 \\
+adaptive\_safe\_ppo & 0.780 & 0.220 & 80.720 & 158.711 & 1.974 & 0.000 & 0.898 & 89.040 & 46628.000 & 10.340 & -1891.237 & 0.500 & 80.720 & 25.040 & 0.000 \\
+\bottomrule
+\end{tabular}
+\end{table}

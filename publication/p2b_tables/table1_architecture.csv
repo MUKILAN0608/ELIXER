@@ -1,0 +1,8 @@
+variant,description,parameters,inference_latency_ms,train_runtime_s
+B,Neural ODE only,14540,0.0307,20.18
+C,GNN + ODE,28044,0.0567,38.37
+D,GNN+ODE+PINN,28044,0.0488,39.02
+E,GNN+ODE+PhINN,28044,0.0455,37.36
+F,GNN+ODE+BINN,28044,0.0274,38.60
+G,Full P2B (GNN+ODE+PINN+PhINN+BINN),28044,0.0870,43.95
+H,Full P2B + Neural CDE,61452,0.0070,20.70

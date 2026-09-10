@@ -1,0 +1,27 @@
+# Distribution shift — train vs held-out phenotypes
+seed: 42
+max_steps: 120
+experiment_type: distribution_shift
+benchmark_episodes: 50
+total_timesteps: 0
+safety_enabled: true
+use_transformer: true
+
+train_phenotypes:
+  - young_healthy
+
+test_phenotypes:
+  - elderly_frail
+  - cardiac_limited
+  - bleeder
+  - respiratory_compromised
+  - renal_insufficient
+
+policies:
+  - random
+  - rule_based
+  - adaptive_safe_ppo
+
+logging:
+  results_dir: results/
+  benchmark_checkpoint: models/mortality_focus/checkpoints/adaptive_safe_ppo_250000_steps.zip

@@ -1,0 +1,2 @@
+Policy,mortality_rate,survival_rate,survival_time,mean_bp,map_recovery,shock_recovery,lactate_normalization,blood_usage,fluid_usage,constraint_violations,total_reward,organ_damage,episode_length,safety_interventions,resource_blocked_actions
+adaptive_safe_ppo,0.6200,0.3800,80.8600,152.5684,1.8514,1.1274,0.8610,116.6800,37506.0000,9.3000,-535.4596,0.2865,80.8600,20.2200,0.0000

@@ -1,0 +1,30 @@
+# Resource-aware training — Model C (severe-resource curriculum)
+seed: 42
+max_steps: 120
+algorithm: adaptive_safe_ppo
+total_timesteps: 100000
+use_transformer: true
+use_curriculum: true
+training_resource_curriculum: severe_resource
+reward_mode: full
+
+hyperparameters:
+  learning_rate: 0.0003
+  gamma: 0.99
+  n_steps: 2048
+  batch_size: 64
+  transformer_seq_len: 4
+  transformer_features_dim: 128
+  death_penalty: -100.0
+  survival_bonus: 50.0
+
+logging:
+  run_name: resource_aware_severe
+  model_dir: models/resource_aware_severe/
+  checkpoint_dir: models/resource_aware_severe/checkpoints/
+  checkpoint_freq: 25000
+  log_dir: logs/resource_aware_severe/
+  use_tensorboard: true
+  use_wandb: false
+
+benchmark_episodes: 50

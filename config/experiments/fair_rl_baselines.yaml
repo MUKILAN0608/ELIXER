@@ -1,0 +1,16 @@
+# Fair RL baselines — canonical R0 full evaluation (5 seeds)
+seed: 42
+max_steps: 120
+experiment_type: fair_rl_baselines
+benchmark_episodes: 50
+total_timesteps: 0
+safety_enabled: true
+
+seeds: [42, 123, 2026, 3407, 7777]
+
+logging:
+  results_dir: results/
+  conditions:
+    - name: R0_full
+      resource_regime: R0
+      observation_availability: 1.0

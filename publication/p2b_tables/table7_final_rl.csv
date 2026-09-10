@@ -1,0 +1,4 @@
+variant,mortality_mean,mortality_sd,ci_low,ci_high,base_policy
+A,0.380,0.214,0.192,0.568,rc_safe_ppo
+G,0.453,0.330,0.164,0.742,rc_safe_ppo
+H,0.467,0.310,0.195,0.738,rc_safe_ppo

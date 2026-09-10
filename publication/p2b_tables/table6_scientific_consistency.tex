@@ -1,0 +1,18 @@
+\begin{table}[t]
+\centering
+\caption{Scientific consistency and cost across the ablation ladder.}
+\label{tab:p2b_consistency}
+\begin{tabular}{lrrrrrrr}
+\toprule
+variant & one\_step\_rmse & PCE & PhCE & BCE & physics\_violation\_rate & parameters & inference\_latency\_ms \\
+\midrule
+B & 3.2106 & 0.0424 & 0.0195 & 0.0195 & 0.7483 & 14540 & 0.0307 \\
+C & 3.3154 & 0.1370 & 0.0199 & 0.0190 & 0.6490 & 28044 & 0.0567 \\
+D & 3.2904 & 0.0925 & 0.0182 & 0.0182 & 0.8493 & 28044 & 0.0488 \\
+E & 3.2499 & 0.1472 & 0.0026 & 0.0026 & 0.9709 & 28044 & 0.0455 \\
+F & 3.2926 & 0.0877 & 0.0028 & 0.0031 & 0.5993 & 28044 & 0.0274 \\
+G & 3.2668 & 0.1000 & 0.0034 & 0.0034 & 0.8613 & 28044 & 0.0870 \\
+H & 3.1587 & 0.0875 & 0.0036 & 0.0038 & 0.8613 & 61452 & 0.0070 \\
+\bottomrule
+\end{tabular}
+\end{table}

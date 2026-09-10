@@ -1,0 +1,4 @@
+model,metric,value,extra1,extra2
+PINN,rmse,3.4470701217651367,physics_violation_rate,0.0
+pure_neural,rmse,66.82265092036825,,,
+ablation_delta_rmse,6.644747495651245,,,
